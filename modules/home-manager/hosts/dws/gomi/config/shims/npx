@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# asdf-plugin: nodejs 24.1.0
+exec /nix/store/3z2bk3yfcjdvddlhgmi2n7qqs3w2f8c9-asdf-vm-0.15.0/share/asdf-vm/bin/asdf exec "npx" "$@" # asdf_allow: ' asdf '
