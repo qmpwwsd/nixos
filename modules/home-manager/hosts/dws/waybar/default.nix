@@ -8,7 +8,7 @@
       mainBar = {
         layer = "top";
         position = "top";
-        height = 25;
+        height = 34;
         margin-top = 5;
         margin-left = 5;
         margin-right = 5;
@@ -16,21 +16,37 @@
         spacing = 1;
         modules-left = [
           "battery"
-          "keyboard-state"
+          "hyprland/language"
           "hyprland/workspaces"
-          "river/tags"
           "tray"
         ];
         modules-center = [ "hyprland/window" ];
         modules-right = [
           "group/music"
+          "backlight"
           "cpu"
           "memory"
           "temperature"
+          "network"
+          "bluetooth"
+          "idle_inhibitor"
           "clock"
-          "group/custom-group"
           "custom/power"
         ];
+
+        "hyprland/language" = {
+          format = "{short}";
+          on-click = "hyprctl switchxkblayout all next";
+        };
+
+        "bluetooth" = {
+          format = "󰂯";
+          format-off = "󰂲";
+          format-connected = "󰂱 {num_connections}";
+          tooltip-format-connected = "{device_enumerate}";
+          on-click = "bash $HOME/.config/rofi/scripts/rofi-bluetooth";
+          on-click-right = "blueman-manager";
+        };
 
         "hyprland/workspaces" = {
           "on-click" = "activate";
@@ -57,15 +73,6 @@
           };
         };
 
-        "group/custom-group" = {
-          "orientation" = "horizontal";
-          "modules" = [
-            "idle_inhibitor"
-            "custom/bluetooth"
-            # "custom/kdeconnect"
-            "custom/wifi"
-          ];
-        };
 
         "group/music" = {
           "orientation" = "horizontal";
@@ -79,21 +86,6 @@
           "separate-outputs" = true;
         };
 
-        "river/tags" = {
-          "num-tags" = 7;
-          "tag-labels" = [
-            ""
-            "󰈹"
-            ""
-            ""
-            ""
-            ""
-            "󰠮"
-            ""
-            ""
-            ""
-          ];
-        };
 
         "tray" = {
           "icon-size" = 16;
@@ -126,6 +118,9 @@
         };
 
         "temperature" = {
+          # CPU (k10temp) by stable PCI path; hwmonN numbering changes between boots
+          "hwmon-path-abs" = "/sys/devices/pci0000:00/0000:00:18.3/hwmon";
+          "input-filename" = "temp1_input";
           "critical-threshold" = 80;
           "interval" = 2;
           "format" = " {temperatureC:>2}°C";
@@ -134,7 +129,7 @@
             ""
             ""
           ];
-          "on-click" = "hyprctl dispatcher togglespecialworkspace monitor";
+          "on-click" = "hyprctl dispatch 'hl.dsp.workspace.toggle_special(\"monitor\")'";
         };
 
         "cpu" = {
@@ -149,14 +144,11 @@
           "on-click" = "bash $HOME/.config/scripts/monitoring";
         };
 
-        "disk" = {
-          "interval" = 15;
-          "format" = "󰋊 {percentage_used:>2}%";
-          "on-click" = "bash $HOME/.config/scripts/monitoring";
-        };
 
         "backlight" = {
           "format" = "{icon} {percent:>2}%";
+          "on-scroll-up" = "brightnessctl s 5%+";
+          "on-scroll-down" = "brightnessctl s 5%-";
           "format-icons" = [
             ""
             ""
@@ -179,33 +171,16 @@
           "format-linked" = "{ifname} (No IP) ";
           "format-disconnected" = "󰀦 Disconnected";
           "format-alt" = "{ifname}: {ipaddr}/{cidr}";
-          "on-click" = "bash $HOME/.config/scripts/monitoring";
+          "on-click" = "bash $HOME/.config/rofi/scripts/rofi-wifi";
+          "on-click-right" = "nm-connection-editor";
         };
 
-        "pulseaudio" = {
-          "format" = "{icon} {volume}%";
-          "format-bluetooth" = "{icon} {volume}% 󰂯";
-          "format-bluetooth-muted" = "󰖁 {icon} 󰂯";
-          "format-muted" = "󰖁 {volume}%";
-          "format-icons" = {
-            "headphone" = "󰋋";
-            "hands-free" = "󱡒";
-            "headset" = "󰋎";
-            "phone" = "";
-            "portable" = "";
-            "car" = "";
-            "default" = [
-              ""
-              ""
-              ""
-            ];
-          };
-          "on-click" = "pavucontrol";
-        };
 
         "wireplumber" = {
           "format" = "{icon} {volume:>3}%";
           "format-muted" = "󰖁 {volume:>3}%";
+          "on-click" = "pavucontrol";
+          "on-click-right" = "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle";
           "format-icons" = [
             ""
             ""
@@ -229,72 +204,11 @@
           "tooltip" = false;
         };
 
-        "custom/bluetooth" = {
-          "format" = "{icon}";
-          "format-icons" = "";
-          "exec-on-event" = "true";
-          "on-click" = "bash $HOME/.config/rofi/scripts/rofi-bluetooth";
-          "tooltip-format" = "Bluetooth Menu";
-        };
 
-        "custom/wifi" = {
-          "format" = "{icon}";
-          "format-icons" = "";
-          "exec-on-event" = "true";
-          "on-click" = "bash $HOME/.config/rofi/scripts/rofi-wifi";
-          "tooltip-format" = "Wifi Menu";
-        };
 
-        "custom/separator" = {
-          "format" = "{icon}";
-          "format-icons" = "|";
-          "tooltip" = false;
-        };
 
-        # "custom/notification" = {
-        #   "tooltip" = false;
-        #   "format" = "{icon} {}";
-        #   "format-icons" = {
-        #     "notification" = "<span foreground='red'><sup></sup></span>";
-        #     "none" = "";
-        #     "dnd-notification" = "<span foreground='red'><sup></sup></span>";
-        #     "dnd-none" = "";
-        #     "inhibited-notification" = "<span foreground='red'><sup></sup></span>";
-        #     "inhibited-none" = "";
-        #     "dnd-inhibited-notification" = "<span foreground='red'><sup></sup></span>";
-        #     "dnd-inhibited-none" = "";
-        #   };
-        #   "return-type" = "json";
-        #   "exec-if" = "which swaync-client";
-        #   "exec" = "swaync-client -swb";
-        #   "on-click" = "swaync-client -t -sw";
-        #   "on-click-right" = "swaync-client -d -sw";
-        #   "escape" = true;
-        # };
 
-        "keyboard-state" = {
-          "numlock" = true;
-          "capslock" = true;
-          "format" = "{name} {icon}";
-          "format-icons" = {
-            "locked" = "";
-            "unlocked" = "";
-          };
-        };
 
-        "wlr/taskbar" = {
-          "format" = "{icon}";
-          "icon-size" = 18;
-          "tooltip-format" = "{title}";
-          "on-click" = "activate";
-          "on-click-middle" = "close";
-          "ignore-list" = [
-            "kitty"
-            "wezterm"
-            "foot"
-            "footclient"
-          ];
-        };
 
         "battery" = {
           "states" = {
@@ -315,12 +229,6 @@
           "on-click" = "bash $HOME/.config/rofi/scripts/rofi-battery";
         };
 
-        "backlight/slider" = {
-          "min" = 0;
-          "max" = 100;
-          "orientation" = "horizontal";
-          "device" = "intel_backlight";
-        };
       };
     };
   };

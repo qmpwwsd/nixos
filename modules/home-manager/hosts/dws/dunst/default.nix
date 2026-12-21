@@ -18,9 +18,6 @@
           height = 200;
           offset = "30x30";
           indicate_hidden = true;
-          shrink = false;
-          transparency = 30;
-          notification_height = 0;
           separator_height = 3;
           padding = 12;
           horizontal_padding = 12;
@@ -58,13 +55,12 @@
           history_length = 50;
 
           ### Misc/Advanced ###
-          dmenu = "/usr/bin/rofi -show run -p dunst:";
-          browser = "/usr/bin/firefox";
+          dmenu = "rofi -dmenu -p dunst";
+          browser = "xdg-open";
           always_run_script = true;
           title = "Dunst";
           class = "Dunst";
           startup_notification = false;
-          force_xinerama = false;
           verbosity = "mesg";
         };
 

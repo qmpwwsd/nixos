@@ -4,49 +4,40 @@
   imports = [
     ./asdf
     ./dunst
-    ./gomi
-    ./grimblast
-    ./rofi
     ./hyprland
-    ./scripts
+    ./packages
     ./waybar
-    ./wtf
     ./flameshot.nix
   ];
 
-  home.packages = with pkgs; [
-    # Hyprland
-    waybar
-    dunst
-    libnotify
-    swww
-    rofi-wayland
-    rofi-power-menu
-    rofi-bluetooth
-    rofi-pulse-select
-    rofi-screenshot
-    rofi-emoji
-    rofi-vpn
-    rofi-calc
-    hypridle
-    hyprlock
-    hyprpicker
-    hyprpolkitagent
-    hyprutils
-    wl-clipboard
-    bibata-cursors
-
-    cliphist
-    grimblast
-
-    hyprpolkitagent
-
-    libsForQt5.xwaylandvideobridge
-    xdg-desktop-portal-gtk
-    xdg-desktop-portal-hyprland
-    xdg-utils  # Required for `xdg-open`
+  # Config-only apps: ~/.config/<app> -> hosts/dws/<app>/config
+  dotfiles.host = [
+    "grimblast"
+    "rofi"
+    "scripts"
   ];
 
-  # xdg.portal.extraPortals = with pkgs; [ xdg-desktop-portal-gtk ];
+  # Desktop session tools. waybar, hypridle, hyprpolkitagent, awww and cliphist
+  # come from their home-manager modules; the portals from NixOS.
+  home.packages = with pkgs; [
+    awww # `awww img` is used by the wallpaper script
+    bibata-cursors
+    brightnessctl
+    grimblast
+    hyprpicker
+    hyprutils
+    libnotify
+    playerctl
+    wl-clipboard
+    xdg-utils
 
+    rofi
+    rofi-bluetooth
+    rofi-calc
+    rofi-emoji
+    rofi-power-menu
+    rofi-pulse-select
+    rofi-screenshot
+    rofi-vpn
+  ];
 }

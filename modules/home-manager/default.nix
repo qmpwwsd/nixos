@@ -2,7 +2,6 @@
   hostname,
   username,
   pkgs,
-  # inputs,
   ...
 }:
 
@@ -10,33 +9,30 @@
   imports = [
     (./. + "/hosts/${hostname}")
     (./. + "/users/${username}.nix")
+    ./dotfiles.nix
     ./shared
-    # inputs.nix-colors.homeManagerModules.default
   ];
 
-  # colorScheme = inputs.nix-colors.colorSchemes.tokyo-night-storm;
-
   home = {
-    username = username;
-    enableNixpkgsReleaseCheck = false;
+    inherit username;
     stateVersion = "24.05";
     sessionVariables = {
       EDITOR = "nvim";
-      SHELL = "zsh";
-      TERMINAL = "kitty";
     };
     packages = with pkgs; [
       dejavu_fonts
       jetbrains-mono
       noto-fonts
-      noto-fonts-emoji
+      noto-fonts-color-emoji
       font-awesome
+      fira-code
       powerline-fonts
       powerline-symbols
-      pkgs.nerd-fonts.symbols-only
-      # (nerdfonts.override { fonts = [ "NerdFontsSymbolsOnly" ]; })
+      nerd-fonts.symbols-only
     ];
   };
+
+  fonts.fontconfig.enable = true;
 
   systemd.user.startServices = "sd-switch";
 

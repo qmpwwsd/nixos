@@ -34,7 +34,7 @@
       ];
 
       background = {
-        path = "$HOME/nixos/screenshot/749693.jpg";
+        path = "$HOME/nixos/wallpapers/749693.jpg";
         blur_passes = 2;
         blur_size = 5;
       };

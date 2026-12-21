@@ -1,29 +1,85 @@
-{
-  pkgs,
-  config,
-  homeManagerConfig,
-  ...
-}:
+# Yazi file manager, fully declarative. Plugins come from nixpkgs' yaziPlugins,
+# which are pinned to versions that match the packaged yazi.
+{ pkgs, lib, ... }:
 
+let
+  isLinux = pkgs.stdenv.hostPlatform.isLinux;
+in
 {
   programs.yazi = {
     enable = true;
     enableBashIntegration = true;
-    enableFishIntegration = true;
     enableZshIntegration = true;
-	#    settings = {
-	# log = {
-	#     enabled = false;
-	#   };
-	#   manager = {
-	#     show_hidden = true;
-	#     sort_dir_first = true;
-	#     sort_reverse = true;
-	#   };
-	#    };
-    # package = inputs.yazi.packages.${pkgs.system}.default;
+    shellWrapperName = "yy"; # `yy` opens yazi and cds to its last dir on exit
+
+    settings = import ./settings.nix;
+    keymap = import ./keymap.nix { inherit isLinux; };
+    initLua = ./init.lua;
+
+    plugins = {
+      inherit (pkgs.yaziPlugins)
+        bookmarks
+        chmod
+        compress
+        diff
+        full-border
+        git
+        glow
+        jump-to-char
+        lazygit
+        mediainfo
+        miller
+        office
+        ouch
+        recycle-bin
+        relative-motions
+        smart-enter
+        smart-filter
+        smart-paste
+        sudo
+        toggle-pane
+        ;
+    }
+    // lib.optionalAttrs isLinux {
+      inherit (pkgs.yaziPlugins) drag gvfs wl-clipboard;
+    };
+
+    flavors.tokyo-night = pkgs.fetchFromGitHub {
+      owner = "BennyOe";
+      repo = "tokyo-night.yazi";
+      rev = "8e6296f14daff24151c736ebd0b9b6cd89b02b03";
+      hash = "sha256-LArhRteD7OQRBguV1n13gb5jkl90sOxShkDzgEf3PA0=";
+    };
+    theme.flavor = {
+      dark = "tokyo-night";
+      light = "tokyo-night";
+    };
+
+    # Tools the previewers, openers and plugins call, on yazi's PATH only.
+    extraPackages =
+      with pkgs;
+      [
+        _7zz # archive previews and `compress`
+        exiftool
+        fd
+        ffmpeg # video thumbnails
+        fzf
+        glow
+        imagemagick
+        jq
+        mediainfo
+        miller
+        ouch
+        poppler-utils # PDF previews
+        resvg # SVG previews
+        ripgrep
+        trash-cli # recycle-bin
+        zoxide
+      ]
+      ++ lib.optionals isLinux [
+        glib # `gio` for the gvfs plugin
+        ripdrag # drag plugin
+        wl-clipboard
+      ];
   };
-
-
-  home.file.".config/yazi".source = homeManagerConfig.linkSharedApp config "yazi";
 }

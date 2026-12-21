@@ -39,7 +39,7 @@
       lazygit
       lazydocker
       ripgrep
-      thefuck
+      pay-respects
       tmux
       zoxide
 
@@ -57,7 +57,7 @@
       bash-language-server
       yaml-language-server
       typescript-language-server
-      nixfmt-rfc-style
+      nixfmt
       prettierd
     ];
   };

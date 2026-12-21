@@ -1,9 +1,7 @@
-{
-  config,
-  homeManagerConfig,
-  ...
-}:
+{ config, ... }:
 
 {
-  home.file.".config/asdf".source = homeManagerConfig.linkHostApp config "gomi";
+  dotfiles.host = [ "asdf" ];
+  home.file.".tool-versions".source =
+    config.lib.file.mkOutOfStoreSymlink "${config.xdg.configHome}/asdf/.tool-versions";
 }

@@ -1,28 +1,20 @@
 { ... }:
 
 {
-  # home.file.".config/hypr".source = homeManagerConfig.linkHostApp config "hyprland";
-
   imports = [
     ./main.nix
-    ./system.nix
-    ./binds.nix
-    ./windowrules.nix
     ./hyprlock.nix
     ./hypridle.nix
   ];
 
+  # Session services, started with hyprland-session.target
+  # (replaces the old exec-once lines).
+  programs.waybar.systemd.enable = true;
   services = {
+    awww.enable = true;
     cliphist.enable = true;
-    # kdeconnect = {
-    #   enable = true;
-    #   indicator = true;
-    # };
-    # udiskie = {
-    #   enable = true;
-    #   notify = true;
-    #   automount = true;
-    #   tray = "auto";
-    # };
+    hyprpolkitagent.enable = true;
+    network-manager-applet.enable = true;
+    blueman-applet.enable = true; # needs services.blueman on NixOS
   };
 }

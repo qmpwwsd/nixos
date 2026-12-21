@@ -1,10 +1,10 @@
 #!/bin/bash
 
 WORKSPACE="btop"
-TERMINAL="kitty"  # or your preferred terminal
+TERMINAL="${TERMINAL:-ghostty}"
 
 # Toggle the special workspace
-hyprctl dispatch togglespecialworkspace "$WORKSPACE"
+hyprctl dispatch "hl.dsp.workspace.toggle_special('$WORKSPACE')"
 
 # Small delay to allow the workspace to become active
 sleep 0.2

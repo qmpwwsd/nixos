@@ -1,22 +1,26 @@
 {
   system,
   config,
-  homeManagerConfig,
   ...
 }:
 
 let
-  systemSpecificRebuildCmd =
-    if (system == "aarch64-darwin") then "darwin-rebuild" else "sudo nixos-rebuild";
+  rebuildCmd =
+    if (system == "aarch64-darwin") then
+      "sudo darwin-rebuild switch --flake ~/nixos"
+    else
+      "nh os switch ~/nixos";
 in
 {
+  # Home Manager owns ~/.zshrc (so module integrations like yazi's `yy`
+  # wrapper are loaded) and sources the hand-written config from the repo.
   programs.zsh = {
     enable = true;
-    envExtra = ''
-      ZDOTDIR="${config.home.homeDirectory}/.config/zsh"
-      alias rnix="${systemSpecificRebuildCmd} switch --flake ~/nixos --impure"
+    shellAliases.rnix = rebuildCmd;
+    initContent = ''
+      source "${config.home.homeDirectory}/.config/zsh/.zshrc"
     '';
   };
 
-  home.file.".config/zsh".source = homeManagerConfig.linkSharedApp config "zsh";
+  dotfiles.shared = [ "zsh" ];
 }

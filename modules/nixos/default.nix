@@ -1,10 +1,12 @@
+# Core NixOS modules, imported by every NixOS host.
+# Optional profiles (e.g. ./desktop) are imported by the hosts that want them.
 {
-  system = import ./system.nix;
-  
-  users = import ./users.nix;
-  networking = import ./networking.nix;
-  locale = import ./locale.nix;
-  pkgs = import ./pkgs.nix;
-
-  services = import ./services;
+  imports = [
+    ./locale.nix
+    ./networking.nix
+    ./nix.nix
+    ./packages.nix
+    ./ssh.nix
+    ./users.nix
+  ];
 }

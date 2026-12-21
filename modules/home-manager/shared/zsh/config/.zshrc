@@ -1,8 +1,4 @@
-export TERM="xterm-256color"
 export ZSH="$HOME/.config/zsh"
-
-# Add any additional configurations here
-export NIX_CONF_DIR=$HOME/.config/nix
 
 # Environment
 export LANG=en_US.UTF-8
@@ -12,32 +8,32 @@ export BUN_INSTALL="$HOME/.bun"
 export NVM_DIR="$HOME/.nvm"
 export AE_DEPLOYMENT_ENV="debug"
 
-export PATH="$PATH:/run/current-system/sw/bin"
 export PATH="$PATH:$HOME/.flutter/bin"
 export PATH="$PATH:$BUN_INSTALL/bin"
 export PATH="$PATH:$HOME/neovim/bin"
-export PATH="$PATH:/opt/homebrew/opt/ruby/bin"
-export SESSION_MANAGER="unix:path=/run/user/1000/bus" #### FIXME
+if [[ "$OSTYPE" == darwin* ]]; then
+    export PATH="$PATH:/opt/homebrew/opt/ruby/bin"
+fi
 
 export XDG_SCREENSHOTS_DIR="$HOME/Pictures/Screenshots"
 
 # asdf
 if command -v asdf >/dev/null 2>&1; then
-    # Enable asdf completions for zsh
-    fpath=(${ASDF_DIR}/completions $fpath)
+    # Completions come from the asdf-vm package (share/zsh/site-functions)
     autoload -Uz compinit && compinit
-    
-    # Set up asdf environment - these paths will be managed by Home Manager
+
+    # Config is linked by Home Manager; data (installs, shims) lives outside the repo.
+    # The global versions file is ~/.tool-versions (linked by Home Manager).
     export ASDF_CONFIG_FILE="$HOME/.config/asdf/.asdfrc"
-    export ASDF_DEFAULT_TOOL_VERSIONS_FILENAME="$HOME/.config/asdf/.tool-versions"
-    export ASDF_DATA_DIR="$HOME/.config/asdf"
+    export ASDF_DATA_DIR="$HOME/.local/share/asdf"
+    export PATH="$ASDF_DATA_DIR/shims:$PATH"
 fi
 
 # Antigen
 source "$ZSH/plugins/antigen.zsh"
 
 antigen bundle git
-antigen bundle brew
+[[ "$OSTYPE" == darwin* ]] && antigen bundle brew
 antigen bundle docker
 antigen bundle node
 antigen bundle npm
@@ -46,31 +42,6 @@ antigen bundle zsh-users/zsh-completions
 antigen bundle zsh-users/zsh-syntax-highlighting
 antigen bundle wfxr/forgit
 
-# antigen bundle <<EOBUNDLES
-#     # Bundles from the default repo (robbyrussell's oh-my-zsh)
-#
-#     asdf
-#     git
-#     git-commit
-#     brew
-#     docker
-#     npm
-#     node
-#     rust
-#     deno
-#     bun
-#     heroku
-#     ssh
-#     ssh-agent
-#     nvm
-#
-#     zsh-users/zsh-syntax-highlighting
-#     zsh-users/zsh-autosuggestions
-#     zsh-users/zsh-completions
-#
-#     redis-cli
-#
-# EOBUNDLES
 
 antigen apply
 
@@ -103,7 +74,9 @@ setopt hist_find_no_dups
 # BAT
 export BAT_THEME=tokyonight_night
 
-# FZF 
+# FZF
+show_file_or_dir_preview="if [ -d {} ]; then eza --tree --color=always {} | head -200; else bat -n --color=always --line-range :500 {}; fi"
+
 export FZF_DEFAULT_COMMAND="fd --hidden --strip-cwd-prefix --exclude .git"
 export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
 export FZF_ALT_C_COMMAND="fd --type=d --hidden --strip-cwd-prefix --exclude .git"
@@ -116,7 +89,7 @@ export FZF_DEFAULT_OPTS="$FZF_DEFAULT_OPTS \
   --info=inline-right \
   --ansi \
   --layout=reverse \
-  --border=none
+  --border=none \
   --color=bg+:#283457 \
   --color=bg:#16161e \
   --color=border:#27a1b9 \
@@ -143,7 +116,6 @@ _fzf_compgen_dir() {
   fd --type d --hidden --follow --exclude ".git" . "$1"
 }
 
-show_file_or_dir_preview="if [ -d {} ]; then eza --tree --color=always {} | head -200; else bat -n --color=always --line-range :500 {}; fi"
 
 _fzf_comprun() {
   local command=$1
@@ -171,7 +143,7 @@ alias p="posting"
 alias y="yazi"
 
 alias cnix="nvim ~/nixos"
-alias cdnix="cdd ~/nixos"
+alias cdnix="cd ~/nixos"
 
 alias cn="vim ~/.config/nvim"
 alias cz="vim ~/.config/zsh"

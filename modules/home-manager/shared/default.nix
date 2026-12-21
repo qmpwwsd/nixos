@@ -1,14 +1,19 @@
-{ ... }:
-
+# Cross-platform user config (NixOS and macOS).
 {
   imports = [
-    ./bat
-    # ./gomi
-    ./kitty
+    ./ghostty
+    ./git
     ./nvim
-    ./tmux
+    ./ssh
     ./yazi
     ./zsh
-    ./ssh
+  ];
+
+  # Config-only apps: ~/.config/<app> -> shared/<app>/config
+  dotfiles.shared = [
+    "bat"
+    "gomi"
+    "kitty"
+    "tmux"
   ];
 }

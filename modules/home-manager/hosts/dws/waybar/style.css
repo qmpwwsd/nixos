@@ -40,6 +40,8 @@ button:hover {
 #backlight,
 #backlight-slider,
 #network,
+#bluetooth,
+#language,
 #pulseaudio,
 #wireplumber,
 #custom-media,
@@ -178,6 +180,8 @@ button:hover {
 
 #battery,
 #network,
+#bluetooth,
+#language,
 #pulseaudio,
 #wireplumber,
 #cpu,
