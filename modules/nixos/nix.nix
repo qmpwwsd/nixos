@@ -23,7 +23,7 @@
     enable = true;
     clean = {
       enable = true;
-      extraArgs = "--keep-since 7d --keep 5";
+      extraArgs = "--keep 3"; # last 3 generations, whatever their age
     };
     flake = "/home/${username}/nixos";
   };

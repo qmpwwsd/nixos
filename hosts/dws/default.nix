@@ -8,7 +8,10 @@
   ];
 
   boot.loader = {
-    systemd-boot.enable = true;
+    systemd-boot = {
+      enable = true;
+      configurationLimit = 3; # boot menu matches the nh clean retention
+    };
     efi.canTouchEfiVariables = true;
   };
 
