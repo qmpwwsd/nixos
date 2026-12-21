@@ -8,3 +8,7 @@ result-*
 
 # Ignore automatically generated direnv output
 .direnv
+
+# asdf runtime data must never be committed (ASDF_DATA_DIR is ~/.local/share/asdf)
+installs/
+shims/
