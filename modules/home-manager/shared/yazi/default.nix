@@ -61,6 +61,7 @@ in
       [
         _7zz # archive previews and `compress`
         exiftool
+        file # MIME detection: the open rules and previewers match on it
         fd
         ffmpeg # video thumbnails
         fzf

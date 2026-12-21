@@ -5,6 +5,7 @@
     ./desktop-shell.nix
     ./caelestia.nix
     ./zen-browser.nix
+    ./default-apps.nix
     ./mise.nix
     ./secrets.nix
     ./dunst
