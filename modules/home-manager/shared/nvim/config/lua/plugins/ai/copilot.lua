@@ -13,6 +13,9 @@ return {
     { "<leader>at", function() require("copilot.suggestion").toggle_auto_trigger() end, desc = "Copilot on / off" },
   },
   opts = {
+    -- Server from nixpkgs (nvim extraPackages): the binary copilot.lua
+    -- downloads is linked for other distros and cannot start on NixOS.
+    server = { type = "binary", custom_server_filepath = "copilot-language-server" },
     suggestion = {
       enabled = true,
       auto_trigger = true,

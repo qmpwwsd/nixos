@@ -1,9 +1,8 @@
 return {
   { "tpope/vim-sleuth", event = { "BufReadPre", "BufNewFile" } }, -- detect indent
-  { "tpope/vim-surround", event = "VeryLazy", dependencies = { "tpope/vim-repeat" } },
+  { "kylechui/nvim-surround", event = "VeryLazy", opts = {} }, -- ys/ds/cs, dot-repeatable
   { "godlygeek/tabular", cmd = "Tabularize" },
   { "mbbill/undotree", keys = { { "<leader>ut", "<cmd>UndotreeToggle<CR>", desc = "Undo tree" } } },
-  { "szw/vim-maximizer", keys = { { "<leader>s+", "<cmd>MaximizerToggle<CR>", desc = "Maximize split" } } },
   {
     "christoomey/vim-tmux-navigator", -- <C-h/j/k/l> across splits and tmux panes
     cmd = { "TmuxNavigateLeft", "TmuxNavigateDown", "TmuxNavigateUp", "TmuxNavigateRight" },

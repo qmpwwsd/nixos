@@ -25,8 +25,8 @@ o.breakindent = true
 o.pumheight = 10
 o.pumblend = 10
 o.winborder = "rounded"
-o.list = false
-o.listchars = { tab = "» ", trail = "·", nbsp = "␣" }
+o.list = true -- trailing spaces and nbsp; tabs stay blank (Go, Makefiles)
+o.listchars = { tab = "  ", trail = "·", nbsp = "␣" }
 
 -- Editing
 o.mouse = "a"

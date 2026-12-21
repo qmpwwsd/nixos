@@ -1,11 +1,23 @@
 return {
   {
-    "nvim-pack/nvim-spectre",
-    cmd = "Spectre",
+    -- Project-wide find & replace with a live, editable results buffer
+    "MagicDuck/grug-far.nvim",
+    cmd = "GrugFar",
     keys = {
-      { "<leader>ss", function() require("spectre").toggle() end, desc = "Search & replace (project)" },
-      { "<leader>sw", function() require("spectre").open_visual({ select_word = true }) end, desc = "Search & replace word" },
-      { "<leader>sf", function() require("spectre").open_file_search({ select_word = true }) end, desc = "Search & replace in file" },
+      { "<leader>ss", function() require("grug-far").open() end, desc = "Search & replace (project)" },
+      {
+        "<leader>sw",
+        function() require("grug-far").open({ prefills = { search = vim.fn.expand("<cword>") } }) end,
+        desc = "Search & replace word",
+      },
+      {
+        "<leader>sf",
+        function()
+          require("grug-far").open({ prefills = { search = vim.fn.expand("<cword>"), paths = vim.fn.expand("%") } })
+        end,
+        desc = "Search & replace in file",
+      },
+      { "<leader>ss", function() require("grug-far").with_visual_selection() end, mode = "x", desc = "Search & replace selection" },
     },
     opts = {},
   },
@@ -17,20 +29,6 @@ return {
     },
     opts = {
       keymaps = { close = "q", next_match = "n", prev_match = "N", replace_confirm = "<cr>", replace_all = "<leader><cr>" },
-    },
-  },
-  {
-    "dyng/ctrlsf.vim",
-    cmd = { "CtrlSF", "CtrlSFToggle" },
-    keys = {
-      {
-        "<leader>F",
-        function()
-          local term = vim.fn.input("Find (default: word under cursor): ")
-          vim.cmd.CtrlSF(term ~= "" and term or vim.fn.expand("<cword>"))
-        end,
-        desc = "Find in project (CtrlSF)",
-      },
     },
   },
   {

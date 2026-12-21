@@ -22,81 +22,83 @@
     image_quality = 80;
   };
 
+  # Openers: %s = all selected files, %s1 = the first (yazi 26 placeholders;
+  # shell "$@"/"$1" are empty now). Shift+O lists every opener for a file.
   opener = {
     edit = [
       {
-        run = ''nvim "$@"'';
+        run = "nvim %s";
         desc = "nvim";
         block = true;
       }
       {
-        run = ''meld "$@"'';
+        run = "meld %s";
         desc = "meld (diff)";
         orphan = true;
       }
     ];
     open = [
       {
-        run = ''xdg-open "$1"'';
+        run = "xdg-open %s1";
         desc = "Open";
         orphan = true;
       }
     ];
     image = [
       {
-        run = ''nsxiv -a "$@"'';
+        run = "nsxiv -a %s";
         desc = "nsxiv";
         orphan = true;
       }
       {
-        run = ''gimp "$@"'';
+        run = "gimp %s";
         desc = "GIMP";
         orphan = true;
       }
     ];
     play = [
       {
-        run = ''mpv --force-window "$@"'';
+        run = "mpv --force-window %s";
         desc = "mpv";
         orphan = true;
       }
       {
-        run = ''mediainfo "$1"; echo "Press enter to exit"; read _'';
+        run = ''mediainfo %s1; echo "Press enter to exit"; read _'';
         desc = "Media info";
         block = true;
       }
     ];
     document = [
       {
-        run = ''okular "$@"'';
+        run = "okular %s";
         desc = "Okular";
         orphan = true;
       }
       {
-        run = ''libreoffice "$@"'';
+        run = "libreoffice %s";
         desc = "LibreOffice";
         orphan = true;
       }
     ];
     extract = [
       {
-        run = ''ouch decompress -y "$@"'';
+        run = "ouch decompress -y %s";
         desc = "Extract here";
       }
       {
-        run = ''file-roller "$1"'';
+        run = "file-roller %s1";
         desc = "Archive manager";
         orphan = true;
       }
     ];
     reveal = [
       {
-        run = ''xdg-open "$(dirname "$1")"'';
+        run = ''xdg-open "$(dirname %s1)"'';
         desc = "Open folder";
         orphan = true;
       }
       {
-        run = ''exiftool "$1"; echo "Press enter to exit"; read _'';
+        run = ''exiftool %s1; echo "Press enter to exit"; read _'';
         desc = "Show EXIF";
         block = true;
       }

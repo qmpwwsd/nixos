@@ -24,7 +24,7 @@ return {
       bash = { "shfmt" },
       python = { "ruff_organize_imports", "ruff_format" },
       rust = { "rustfmt" },
-      go = { "gofmt" },
+      go = { "gofumpt" }, -- stricter gofmt (from Nix)
       javascript = prettier,
       javascriptreact = prettier,
       typescript = prettier,

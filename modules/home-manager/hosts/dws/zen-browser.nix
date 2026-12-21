@@ -10,6 +10,19 @@
   programs.zen-browser = {
     enable = true;
     setAsDefaultBrowser = true;
-  };
 
+    # Reopen the previous windows and tabs on every start, not only after a
+    # crash (Firefox and Zen default to a new start page). "default": still
+    # changeable in Settings → General → Startup.
+    policies.Preferences = {
+      "browser.startup.page" = {
+        Value = 3;
+        Status = "default";
+      };
+      "browser.sessionstore.resume_from_crash" = {
+        Value = true;
+        Status = "default";
+      };
+    };
+  };
 }

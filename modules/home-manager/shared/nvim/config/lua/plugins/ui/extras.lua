@@ -6,8 +6,9 @@ return {
     opts = { icons = { mappings = vim.g.have_nerd_font } },
   },
   {
-    -- Input prompts (replaces the archived dressing.nvim), indent guides,
-    -- and fast paths for huge files.
+    -- Input prompts (replaces the archived dressing.nvim), notifications,
+    -- indent guides, split zoom and fast paths for huge files. The
+    -- dashboard is in dashboard.lua.
     "folke/snacks.nvim",
     lazy = false,
     priority = 1000,
@@ -15,7 +16,13 @@ return {
       bigfile = { enabled = true },
       quickfile = { enabled = true },
       input = { enabled = true },
+      notifier = { enabled = true, timeout = 3000, style = "fancy" },
       indent = { enabled = true, animate = { enabled = false } },
+    },
+    keys = {
+      { "<leader>s+", function() Snacks.zoom() end, desc = "Zoom split" },
+      { "<leader>un", function() Snacks.notifier.hide() end, desc = "Dismiss notifications" },
+      { "<leader>uN", function() Snacks.notifier.show_history() end, desc = "Notification history" },
     },
   },
   {

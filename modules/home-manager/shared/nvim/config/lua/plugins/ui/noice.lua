@@ -1,18 +1,8 @@
 return {
   "folke/noice.nvim",
   event = "VeryLazy",
-  dependencies = {
-    "MunifTanjim/nui.nvim",
-    {
-      "rcarriga/nvim-notify",
-      opts = { stages = "fade_in_slide_out", background_colour = "#000000", timeout = 3000 },
-      init = function()
-        vim.notify = function(...)
-          return require("notify")(...)
-        end
-      end,
-    },
-  },
+  -- Pop-up notifications are snacks.nvim's notifier (extras.lua).
+  dependencies = { "MunifTanjim/nui.nvim" },
   opts = {
     lsp = {
       override = {

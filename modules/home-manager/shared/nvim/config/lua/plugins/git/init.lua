@@ -30,4 +30,18 @@ return {
     dependencies = { "nvim-lua/plenary.nvim" },
     keys = { { "<leader>gg", "<cmd>LazyGit<cr>", desc = "LazyGit" } },
   },
+  {
+    -- Side-by-side diffs, file history and a 3-way merge tool
+    "sindrets/diffview.nvim",
+    cmd = { "DiffviewOpen", "DiffviewClose", "DiffviewFileHistory" },
+    keys = {
+      { "<leader>gv", "<cmd>DiffviewOpen<cr>", desc = "Diff working tree" },
+      { "<leader>gV", "<cmd>DiffviewOpen origin/HEAD...HEAD --imply-local<cr>", desc = "Diff branch vs default branch" },
+      { "<leader>gh", "<cmd>DiffviewFileHistory %<cr>", desc = "File history" },
+      { "<leader>gH", "<cmd>DiffviewFileHistory<cr>", desc = "Repo history" },
+      { "<leader>gh", ":DiffviewFileHistory<cr>", mode = "x", desc = "History of selection" },
+      { "<leader>gq", "<cmd>DiffviewClose<cr>", desc = "Close diff view" },
+    },
+    opts = { enhanced_diff_hl = true, view = { merge_tool = { layout = "diff3_mixed" } } },
+  },
 }

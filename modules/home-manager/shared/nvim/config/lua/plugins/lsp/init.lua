@@ -36,19 +36,16 @@ local function on_attach(args)
   map("ghd", function() vim.cmd.split() vim.lsp.buf.definition() end, "Definition in split")
   map("gr", vim.lsp.buf.references, "References")
   map("gi", vim.lsp.buf.implementation, "Implementation")
-  map("<leader>q", vim.diagnostic.setloclist, "Diagnostics to loclist")
-
-  -- lspsaga UI
-  map("gh", "<cmd>Lspsaga finder<CR>", "Finder (defs, refs, impls)")
-  map("K", "<cmd>Lspsaga hover_doc<CR>", "Hover docs")
-  map("<leader>ca", "<cmd>Lspsaga code_action<CR>", "Code action", { "n", "x" })
-  map("<leader>rn", "<cmd>Lspsaga rename<CR>", "Rename symbol")
-  map("[d", "<cmd>Lspsaga diagnostic_jump_prev<CR>", "Previous diagnostic")
-  map("]d", "<cmd>Lspsaga diagnostic_jump_next<CR>", "Next diagnostic")
-
-  -- Glance peek windows
-  map("<leader>gd", "<cmd>Glance definitions<CR>", "Peek definitions")
-  map("<leader>gr", "<cmd>Glance references<CR>", "Peek references")
+  -- Built-in hover, rename and code actions (rounded borders via winborder);
+  -- lists open in Trouble.
+  map("K", function() vim.lsp.buf.hover() end, "Hover docs")
+  map("<leader>ca", vim.lsp.buf.code_action, "Code action", { "n", "x" })
+  map("<leader>rn", vim.lsp.buf.rename, "Rename symbol")
+  map("[d", function() vim.diagnostic.jump({ count = -1, float = true }) end, "Previous diagnostic")
+  map("]d", function() vim.diagnostic.jump({ count = 1, float = true }) end, "Next diagnostic")
+  map("gh", "<cmd>Trouble lsp toggle focus=false win.position=right<CR>", "Defs, refs, impls (Trouble)")
+  map("<leader>gd", "<cmd>Trouble lsp_definitions toggle<CR>", "Definitions (Trouble)")
+  map("<leader>gr", "<cmd>Trouble lsp_references toggle<CR>", "References (Trouble)")
 
   if client and client:supports_method("textDocument/codeAction") then
     map("gs", function()
@@ -78,34 +75,5 @@ return {
       })
       vim.lsp.enable(vim.tbl_filter(installed, servers))
     end,
-  },
-  {
-    "nvimdev/lspsaga.nvim",
-    event = "LspAttach",
-    opts = {
-      lightbulb = { enable = false },
-      symbol_in_winbar = { enable = false },
-    },
-  },
-  {
-    "dnlhc/glance.nvim",
-    cmd = "Glance",
-    opts = function()
-      local actions = require("glance").actions
-      return {
-        detached = function(winid)
-          return vim.api.nvim_win_get_width(winid) < 100
-        end,
-        preview_win_opts = { wrap = false, number = true, cursorline = true },
-        border = { enable = true, top_char = "―", bottom_char = "―" },
-        mappings = { list = { ["<C-v>"] = actions.jump_vsplit, ["<C-x>"] = actions.jump_split } },
-      }
-    end,
-  },
-  {
-    -- Stops LSP servers for buffers left unfocused for a while (frees RAM)
-    "zeioth/garbage-day.nvim",
-    event = "LspAttach",
-    opts = {},
   },
 }
