@@ -1,4 +1,5 @@
 -- Find an app's class with: hyprctl clients
+local v = require("vars")
 local rule = hl.window_rule
 
 -- Ignore maximize requests from apps
@@ -26,7 +27,9 @@ rule({
   no_anim = true,
   float = true,
   pin = true,
-  monitor = "1",
+  -- One overlay over all screens: start at the layout's top-left output
+  -- (the Dell sits above the laptop panel)
+  monitor = v.screen2,
   move = "0 0",
 })
 rule({ name = "feh", match = { class = "^(feh)$" }, float = true, move = "0 0" })

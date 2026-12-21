@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# Shortcut help, built from Hyprland's live binds and their descriptions
+# (hyprland/lua/50-binds.lua), so it never drifts from the config.
+. "$(dirname "$0")/lib.sh"
+
+rows=$(hyprctl binds -j | jq -r '
+  def mods:
+    [ (if (.modmask / 64 | floor) % 2 == 1 then "Super" else empty end),
+      (if (.modmask / 4  | floor) % 2 == 1 then "Ctrl"  else empty end),
+      (if (.modmask / 8  | floor) % 2 == 1 then "Alt"   else empty end),
+      (if .modmask % 2 == 1                 then "Shift" else empty end) ];
+  def keyname:
+    { "SPACE": "Space", "Escape": "Esc", "slash": "/", "Print": "PrtSc",
+      "Return": "Enter" }[.] // (if length == 1 then ascii_upcase else . end);
+  .[] | select(.has_description and .submap == "")
+  | (.description | split("|")) as $d
+  | ($d[0] | capture("^(?<cat>[^:]+):\\s*(?<text>.*)$")) as $c
+  | [ $c.cat, ($d[1] // ((mods + [.key | keyname]) | join(" + "))), $c.text ]
+  | @tsv')
+
+last=""
+while IFS=$'\t' read -r cat keys text; do
+  if [[ $cat != "$last" ]]; then
+    printf "<span color='#33ccff' weight='bold'>%s</span>\0nonselectable\x1ftrue\n" "$(esc "${cat^^}")"
+    last=$cat
+  fi
+  # pad by characters (printf %-Ns pads bytes, which breaks on …)
+  printf "  <b>%s</b>%*s  %s\n" "$(esc "$keys")" $(( 28 - ${#keys} )) "" "$(esc "$text")"
+done <<<"$rows" | menu keys "󰥻  Shortcuts" "" -selected-row 1 >/dev/null

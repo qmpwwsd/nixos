@@ -1,4 +1,4 @@
-# dws: AMD laptop (eDP-1) with an external 4K monitor (HDMI-A-1).
+# dws: AMD laptop (eDP-1) with an external 1440p monitor (HDMI-A-1).
 { lib, ... }:
 
 {

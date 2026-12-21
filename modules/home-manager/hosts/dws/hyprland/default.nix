@@ -14,7 +14,7 @@
     awww.enable = true;
     cliphist.enable = true;
     hyprpolkitagent.enable = true;
-    network-manager-applet.enable = true;
-    blueman-applet.enable = true; # needs services.blueman on NixOS
+    # Wi-Fi lives in the bar + rofi-wifi; nm-applet only duplicated it in the tray
+    blueman-applet.enable = true; # pairing agent (PIN prompts); needs services.blueman on NixOS
   };
 }

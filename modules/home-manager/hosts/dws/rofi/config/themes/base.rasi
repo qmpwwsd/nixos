@@ -1,0 +1,123 @@
+// Shared widget styling. Layout files import this and only change geometry.
+@import "palette.rasi"
+
+// Same frame as a focused Hyprland window: 2px cyan-to-green gradient border,
+// 10px rounding. The window paints the gradient, the mainbox covers it inside.
+window {
+    location:          center;
+    anchor:            center;
+    width:             560px;
+    padding:           2px;
+    border-radius:     10px;
+    background-color:  transparent;
+    background-image:  linear-gradient(135deg, #33ccff, #00ff99);
+    transparency:      "real";
+}
+
+mainbox {
+    padding:           14px;
+    border-radius:     8px;
+    background-color:  @base;
+    spacing:           12px;
+    children:  [ "inputbar", "message", "listview" ];
+}
+
+inputbar {
+    spacing:           10px;
+    padding:           10px 14px;
+    border-radius:     8px;
+    background-color:  @surface;
+    children:          [ "prompt", "entry" ];
+}
+prompt {
+    text-color:  @accent;
+    font:        "JetBrainsMono Nerd Font Bold 11";
+}
+entry {
+    placeholder:        "Type to search";
+    placeholder-color:  @muted;
+    cursor:             text;
+}
+
+message {
+    padding:           10px 14px;
+    border-radius:     8px;
+    background-color:  @mantle;
+}
+textbox {
+    text-color:      @subtle;
+    vertical-align:  0.5;
+    markup:          true;
+}
+
+listview {
+    lines:         8;
+    columns:       1;
+    spacing:       4px;
+    fixed-height:  false;
+    dynamic:       true;
+    cycle:         true;
+    scrollbar:     false;
+}
+
+element {
+    spacing:        12px;
+    padding:        9px 12px;
+    border:         0px 0px 0px 3px;
+    border-color:   transparent;
+    border-radius:  8px;
+    cursor:         pointer;
+}
+element-icon {
+    size:    24px;
+    cursor:  inherit;
+}
+element-text {
+    vertical-align:  0.5;
+    highlight:       bold #33ccff;
+    text-color:      inherit;
+    cursor:          inherit;
+}
+
+element normal.normal, element alternate.normal { text-color: @text; }
+element normal.active, element alternate.active { text-color: @accent2; }
+element normal.urgent, element alternate.urgent { text-color: @red; }
+
+element selected.normal {
+    background-color:  @overlay;
+    border-color:      @accent;
+    text-color:        @text;
+}
+element selected.active {
+    background-color:  @overlay;
+    border-color:      @accent2;
+    text-color:        @accent2;
+}
+element selected.urgent {
+    background-color:  @overlay;
+    border-color:      @red;
+    text-color:        @red;
+}
+
+mode-switcher {
+    spacing:  8px;
+}
+button {
+    padding:           7px 12px;
+    border-radius:     8px;
+    background-color:  @surface;
+    text-color:        @muted;
+    cursor:            pointer;
+}
+button selected {
+    background-image:  linear-gradient(135deg, #33ccff, #00ff99);
+    text-color:        @mantle;
+}
+
+error-message {
+    padding:           16px;
+    border:            1px solid;
+    border-color:      @red;
+    border-radius:     12px;
+    background-color:  @base;
+}

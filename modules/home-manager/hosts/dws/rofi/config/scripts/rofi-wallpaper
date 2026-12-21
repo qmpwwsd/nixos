@@ -1,84 +1,31 @@
 #!/usr/bin/env bash
-# Path configuration
-WALLPAPER_DIR="$HOME/nixos/wallpapers"
-ICON_THEME_NAME="rofi-wallpapers"
-ICON_DIR="$HOME/.local/share/icons/$ICON_THEME_NAME"
-SCRIPT_DIR="$HOME/.config/rofi/scripts"
-ROFI_THEME="$HOME/.config/rofi/template/wallpaper.rasi"
+# Wallpaper picker: thumbnail grid, applies to every monitor with awww.
+. "$(dirname "$0")/lib.sh"
+dir="$HOME/nixos/wallpapers"
+cache="$HOME/.cache/rofi-wallpaper"
+mkdir -p "$cache"
 
-# Create icon directory if it doesn't exist
-mkdir -p "$ICON_DIR"
+mapfile -t files < <(find "$dir" -maxdepth 1 -type f \
+  \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' -o -iname '*.gif' \) | sort)
+(( ${#files[@]} )) || { notify Wallpaper "No wallpapers in $dir"; exit 0; }
 
-# Define arrays for image and gif types
-IMAGE_TYPES=("png" "jpg" "jpeg" "webp" "avif")
-GIF_TYPES=("gif")
-
-# Generate thumbnails for GIFs only
-# (We'll use direct paths for regular images)
-find "$WALLPAPER_DIR" -type f | while read -r img; do
-  ext="${img##*.}"
-  filename="$(basename "$img")"
-  
-  if [[ " ${GIF_TYPES[@]} " =~ " ${ext} " ]]; then
-    thumb="$ICON_DIR/${filename}.thumbnail.png"
-    if [ ! -f "$thumb" ]; then
-      ffmpegthumbnailer -i "$img" -o "$thumb" -s 0
+# GIFs get a still thumbnail; images are used as their own icon
+entries() {
+  local f icon
+  for f in "${files[@]}"; do
+    icon=$f
+    if [[ ${f,,} == *.gif ]]; then
+      icon="$cache/$(basename "$f").png"
+      [[ -f $icon ]] || ffmpegthumbnailer -i "$f" -o "$icon" -s 360 >/dev/null 2>&1
     fi
-  fi
-done
+    printf '%s\0icon\x1f%s\n' "$(esc "$(basename "${f%.*}")")" "$icon"
+  done
+}
 
-# Make sure the icon cache is updated
-gtk-update-icon-cache "$ICON_DIR" >/dev/null 2>&1
+choice=$(entries | menu wallpaper "󰋹  Wallpaper" "")
+[[ -z $choice ]] && exit 0
 
-# Create a temporary file to store wallpaper paths
-TEMP_FILE=$(mktemp)
-MENU_FILE=$(mktemp)
-
-# Build menu items with proper icon paths
-while IFS= read -r img; do
-  filename="$(basename "$img")"
-  ext="${img##*.}"
-  
-  if [[ " ${IMAGE_TYPES[@]} " =~ " ${ext} " ]] || [[ " ${GIF_TYPES[@]} " =~ " ${ext} " ]]; then
-    # Store original path in temp file
-    echo "$img" >> "$TEMP_FILE"
-    
-    # For GIFs, use thumbnail icon
-    if [[ " ${GIF_TYPES[@]} " =~ " ${ext} " ]]; then
-      # Ensure the thumbnail exists
-      thumb="$ICON_DIR/${filename}.thumbnail.png"
-      if [ ! -f "$thumb" ]; then
-        ffmpegthumbnailer -i "$img" -o "$thumb" -s 0
-      fi
-      echo "$filename|$thumb" >> "$MENU_FILE"
-    else
-      echo "$filename|$img" >> "$MENU_FILE"
-    fi
-  fi
-done < <(find "$WALLPAPER_DIR" -type f | sort)
-
-# Ensure swww-daemon is running
-pgrep -x swww-daemon >/dev/null || (swww-daemon & sleep 0.5)
-
-# Show menu using rofi with proper icon display
-SELECTION=$(cat "$MENU_FILE" | awk -F'|' '{print $1"\0icon\x1f"$2}' | rofi -dmenu -i -theme "$ROFI_THEME" -p "Choose wallpaper" -format i)
-
-# Check if user made a selection
-if [ -n "$SELECTION" ]; then
-  # Get the original image path using the selection index
-  SELECTED_PATH=$(sed -n "$((SELECTION+1))p" "$TEMP_FILE")
-  
-  if [ -f "$SELECTED_PATH" ]; then
-    for output in $(swww query | cut -d: -f1); do
-      swww img "$SELECTED_PATH" --outputs "$output" \
-        --transition-type any --transition-fps 60 --transition-duration 1
-    done
-    
-    echo "Wallpaper set: $SELECTED_PATH"
-  else
-    echo "Original file not found: $SELECTED_PATH"
-  fi
-fi
-
-# Clean up temporary files
-rm -f "$TEMP_FILE" "$MENU_FILE"
+pgrep -x awww-daemon >/dev/null || { awww-daemon & sleep 0.5; }
+awww img "${files[$choice]}" --transition-type grow --transition-pos 0.5,0.5 \
+  --transition-fps 60 --transition-duration 1 &&
+  notify Wallpaper "Wallpaper changed" "$(basename "${files[$choice]}")" "${files[$choice]}"

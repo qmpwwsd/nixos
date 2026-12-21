@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Clipboard history (cliphist): Enter copies, the entry is pasted with Ctrl+V.
+. "$(dirname "$0")/lib.sh"
+mapfile -t items < <(cliphist list)
+(( ${#items[@]} )) || { notify Clipboard "Clipboard history is empty"; exit 0; }
+
+choice=$(for it in "${items[@]}"; do esc "${it#*$'\t'}"; echo; done |
+  menu menu "󰨸  Clipboard" "$(dim "Enter: copy   ·   ${#items[@]} entries")")
+[[ -n $choice ]] && printf '%s' "${items[$choice]}" | cliphist decode | wl-copy

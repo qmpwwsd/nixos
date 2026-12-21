@@ -1,0 +1,13 @@
+// Shortcut help (Super+?): searchable two-column list, grouped by category.
+@import "base.rasi"
+
+window   { width: 820px; }
+entry    { placeholder: "Search shortcuts"; }
+listview { lines: 16; spacing: 2px; scrollbar: true; }
+element  { padding: 6px 12px; }
+scrollbar {
+    handle-width:     4px;
+    handle-color:     @border;
+    border-radius:    4px;
+    background-color: transparent;
+}

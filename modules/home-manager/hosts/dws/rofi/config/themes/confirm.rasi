@@ -1,0 +1,11 @@
+// Yes / Cancel dialog for destructive actions.
+@import "base.rasi"
+
+window   { width: 380px; }
+mainbox  { padding: 16px; children: [ "message", "listview" ]; }
+message  { background-color: transparent; padding: 4px 4px 8px 4px; }
+textbox  { horizontal-align: 0.5; text-color: @text; }
+listview { columns: 2; lines: 1; spacing: 10px; }
+element  { border: 0px 0px 3px 0px; background-color: @surface; }
+element-text { horizontal-align: 0.5; }
+element selected.urgent { border-color: @red; }

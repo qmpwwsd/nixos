@@ -1,229 +1,246 @@
-@define-color fg #c0caf5;
-@define-color bg rgba(26, 27, 38, 0.7);
-@define-color bordercolor #33ccff;
-@define-color highlight #ffffff;
-@define-color disabled #595959;
-@define-color alert #E67E80;
-@define-color activegreen #26A65B;
+/* Tokyo Night islands, the same palette as rofi/config/themes/palette.rasi;
+   frame and accents follow Hyprland's borders (hyprland/lua/30-look.lua) */
+@define-color accent   #33ccff; /* active border, gradient start */
+@define-color accent2  #00ff99; /* active border, gradient end */
+@define-color base     #1a1b26;
+@define-color surface  #24283b;
+@define-color overlay  #2f354f;
+@define-color border   #3b4261;
+@define-color muted    #565f89;
+@define-color subtle   #a9b1d6;
+@define-color text     #c0caf5;
+@define-color blue     #7aa2f7;
+@define-color cyan     #7dcfff;
+@define-color green    #9ece6a;
+@define-color yellow   #e0af68;
+@define-color orange   #ff9e64;
+@define-color red      #f7768e;
+@define-color magenta  #bb9af7;
 
 * {
-  font-family: "Fira Code", Roboto, Helvetica, Arial, sans-serif;
-  font-size: 14px;
+  font-family: "JetBrainsMono Nerd Font", "Symbols Nerd Font", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  min-height: 0;
+  border: none;
+  border-radius: 0;
 }
 
 window#waybar {
-  color: @fg;
-  background-color: transparent;
-  transition-property: background-color;
-  transition-duration: 0.5s;
+  background: transparent;
+  color: @text;
 }
 
-button {
-  box-shadow: inset 0 -3px transparent;
-  border: none;
-  border-radius: 35px;
-  padding: 5px;
+tooltip {
+  background: @base;
+  border: 1px solid @accent;
+  border-radius: 10px;
+}
+tooltip label {
+  color: @text;
+  padding: 4px 6px;
 }
 
-button:hover {
-  background: inherit;
-}
-
+/* ---- Islands ---------------------------------------------------------- */
+#custom-launcher,
+#workspaces,
+#window,
 #clock,
-#cava,
-#battery,
-#cpu,
-#memory,
-#disk,
-#temperature,
-#language,
+#custom-recording,
+#tray,
+#media,
+#connectivity,
+#system,
+#session {
+  /* 2px cyan-to-green gradient border, like a focused Hyprland window:
+     the base colour fills the inside, the gradient shows only in the border */
+  border: 2px solid transparent;
+  border-radius: 10px;
+  background-image: linear-gradient(@base, @base),
+    linear-gradient(135deg, @accent, @accent2);
+  background-origin: padding-box, border-box;
+  background-clip: padding-box, border-box;
+  padding: 0 4px;
+  margin: 4px 0; /* every island the same height */
+}
+
+/* Hide the window island on an empty workspace */
+window#waybar.empty #window {
+  background: none;
+  border-color: transparent;
+}
+
+/* ---- Modules inside islands ------------------------------------------- */
+#custom-playerctl,
+#wireplumber,
 #backlight,
-#backlight-slider,
 #network,
 #bluetooth,
+#cpu,
+#memory,
+#temperature,
 #language,
-#pulseaudio,
-#wireplumber,
-#custom-media,
-#taskbar,
-#tray,
-#tray menu,
-#tray > .needs-attention,
-#tray > .passive,
-#tray > .active,
-#mode,
-#scratchpad,
-#custom-notification,
-#custom-wifi,
-#custom-kdeconnect,
-#custom-bluetooth,
-#custom-separator,
+#custom-notifications,
 #idle_inhibitor,
+#battery,
+#custom-power {
+  padding: 0 9px;
+  margin: 2px 0; /* hover highlight sits inside the island */
+  border-radius: 8px;
+  transition: background-color 150ms ease;
+}
+
+#custom-playerctl:hover,
+#wireplumber:hover,
+#backlight:hover,
+#network:hover,
+#bluetooth:hover,
+#cpu:hover,
+#memory:hover,
+#temperature:hover,
+#language:hover,
+#custom-notifications:hover,
+#idle_inhibitor:hover,
+#battery:hover {
+  background: @overlay;
+}
+
+/* Single-module islands */
 #window,
-#mpd {
-  color: @bordercolor;
+#tray {
+  padding: 0 9px;
 }
 
-#window {
-  margin: 0px 10px;
-  padding: 0px 12px;
-  background: @bg;
-  border-radius: 35px;
+/* ---- Launcher & power -------------------------------------------------- */
+#custom-launcher {
+  color: @accent;
+  font-size: 16px;
+  padding: 0 8px 0 6px; /* the glyph sits left in its cell */
 }
-
-#workspaces {
-  background: @bg;
-  border-top-left-radius: 20px;
-  border-top-right-radius: 5px;
-  border-bottom-left-radius: 5px;
-  border-bottom-right-radius: 20px;
-  padding: 0px 12px;
-  margin-right: 5px;
-}
-
-#workspaces button {
-  color: @fg;
-  padding: 5px 7px;
-  border-top-left-radius: 20px;
-  border-top-right-radius: 5px;
-  border-bottom-left-radius: 5px;
-  border-bottom-right-radius: 20px;
-}
-
-#workspaces button.urgent {
-  color: @alert;
-}
-
-#workspaces button.empty {
-  color: @bordercolor;
-}
-
-#workspaces button.active {
-  color: @highlight;
-}
-
-/*River Tags/Workspaces*/
-#tags {
-  background: @bg;
-  box-shadow: inset 0 -3px @bordercolor;
-  border-top-left-radius: 20px;
-  border-top-right-radius: 5px;
-  border-bottom-left-radius: 5px;
-  border-bottom-right-radius: 20px;
-  margin-right: 5px;
-}
-
-#tags button {
-  color: @bordercolor;
-  background: @bg;
-  border-radius: 0px;
-  padding: 5px;
-  margin: 0px;
-}
-
-#tags button.occupied {
-  color: @fg;
-}
-
-#tags button.focused {
-  color: @highlight;
-}
-
-#tags button.urgent {
-  color: @alert;
-}
-
-#custom-notification,
-#custom-wifi,
-#custom-kdeconnect,
-#custom-bluetooth,
-#idle_inhibitor {
-  color: @bg;
-  margin: 0px 5px;
-  padding: 0px 5px;
-}
-
-#clock,
-#custom-group {
-  color: @bg;
-  background-color: @bordercolor;
-  margin-right: 5px;
-  padding: 0px 12px;
-  border-top-left-radius: 20px;
-  border-top-right-radius: 5px;
-  border-bottom-left-radius: 5px;
-  border-bottom-right-radius: 20px;
-}
-
-#custom-separator {
-  padding: 0px;
-  margin: 5px 0px;
-  color: @bordercolor;
+#custom-launcher:hover {
+  background-image: linear-gradient(135deg, @accent, @accent2);
+  background-clip: border-box;
+  color: @base;
 }
 
 #custom-power {
-  color: @alert;
-  padding: 0 10px;
+  color: @red;
+  font-size: 15px;
+  margin-left: 2px;
+}
+#custom-power:hover {
+  background: @red;
+  color: @surface;
+}
+
+/* ---- Workspaces -------------------------------------------------------- */
+#workspaces {
+  padding: 0 2px;
+}
+#workspaces button {
+  color: @muted;
+  padding: 0 5px;
+  min-width: 0;
+  margin: 2px 1px;
+  border-radius: 8px;
   background: transparent;
-  margin: 0px;
+  box-shadow: none;
+  transition: all 200ms ease;
+}
+#workspaces button.empty {
+  color: @border;
+}
+#workspaces button:hover {
+  background: @overlay;
+  color: @text;
+}
+#workspaces button.active {
+  background-image: linear-gradient(135deg, @accent, @accent2);
+  color: @surface;
+  padding: 0 9px;
+  font-weight: 800;
+}
+/* Shown on the other monitor, not focused */
+#workspaces button.visible:not(.active) {
+  background: @overlay;
+  color: @accent;
+}
+#workspaces button.urgent {
+  background: @red;
+  color: @surface;
+}
+#workspaces button.special {
+  color: @magenta;
 }
 
-#tray {
-  margin-right: 5px;
-  padding: 0px 12px;
-  background: @bg;
-  border-top-left-radius: 20px;
-  border-top-right-radius: 5px;
-  border-bottom-left-radius: 5px;
-  border-bottom-right-radius: 20px;
+/* ---- Center ------------------------------------------------------------ */
+#window {
+  color: @subtle;
+}
+#clock {
+  color: @text;
+  font-weight: 700;
+  padding: 0 14px;
+}
+#custom-recording {
+  color: @surface;
+  background: @red;
+  border-color: @red;
+  font-weight: 800;
+  padding: 0 12px;
+  margin-left: 6px;
+  animation: pulse 1.6s ease-in-out infinite alternate;
 }
 
-#battery,
-#network,
-#bluetooth,
-#language,
-#pulseaudio,
-#wireplumber,
-#cpu,
-#temperature,
-#memory,
-#backlight,
-#wireplumber {
-  background: @bg;
-  margin-right: 5px;
-  border-top-left-radius: 20px;
-  border-top-right-radius: 5px;
-  border-bottom-left-radius: 5px;
-  border-bottom-right-radius: 20px;
-  padding: 0px 10px;
-}
-
+/* ---- Per-module accents ------------------------------------------------ */
+#custom-playerctl     { color: @green; }
+#custom-playerctl.paused { color: @muted; }
+#wireplumber          { color: @magenta; }
+#wireplumber.muted    { color: @muted; }
+#backlight            { color: @yellow; }
+#network              { color: @cyan; }
 #network.disconnected,
-#pulseaudio.muted,
-#wireplumber.muted {
-  color: @alert;
-}
-
+#network.disabled     { color: @muted; }
+#bluetooth            { color: @blue; }
+#bluetooth.off,
+#bluetooth.disabled   { color: @muted; }
+#cpu                  { color: @green; }
+#memory               { color: @magenta; }
+#temperature          { color: @orange; }
+#language             { color: @subtle; }
+#custom-notifications { color: @yellow; }
+#custom-notifications.paused { color: @muted; }
+#idle_inhibitor       { color: @muted; }
+#idle_inhibitor.activated { color: @yellow; }
+#battery              { color: @green; }
 #battery.charging,
-#battery.plugged {
-  color: @activegreen;
-}
+#battery.plugged      { color: @cyan; }
 
-label:focus {
-  background-color: @bg;
+#cpu.warning,
+#memory.warning,
+#battery.warning:not(.charging) {
+  color: @yellow;
 }
-
+#cpu.critical,
+#memory.critical,
+#temperature.critical,
 #battery.critical:not(.charging) {
-  background-color: @alert;
-  color: @fg;
-  animation-name: blink;
-  animation-duration: 0.5s;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
-  animation-direction: alternate;
+  color: @surface;
+  background: @red;
+}
+#battery.critical:not(.charging) {
+  animation: pulse 1s ease-in-out infinite alternate;
 }
 
-/* make window module transparent when no windows present */
-window#waybar.empty #window {
-    background-color: transparent;
+#tray > .passive        { -gtk-icon-effect: dim; }
+#tray > .needs-attention { -gtk-icon-effect: highlight; }
+#tray menu {
+  background: @base;
+  border: 1px solid @border;
+  border-radius: 10px;
+  color: @text;
+}
+
+@keyframes pulse {
+  to { opacity: 0.55; }
 }

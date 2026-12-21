@@ -12,7 +12,6 @@
 
   # Config-only apps: ~/.config/<app> -> hosts/dws/<app>/config
   dotfiles.host = [
-    "grimblast"
     "rofi"
     "scripts"
   ];
@@ -23,7 +22,9 @@
     awww # `awww img` is used by the wallpaper script
     bibata-cursors
     brightnessctl
-    grimblast
+    grimblast # instant screenshots without the flameshot UI
+    slurp
+    wf-recorder
     hyprpicker
     hyprutils
     libnotify
@@ -31,13 +32,14 @@
     wl-clipboard
     xdg-utils
 
-    rofi
-    rofi-bluetooth
-    rofi-calc
-    rofi-emoji
-    rofi-power-menu
-    rofi-pulse-select
-    rofi-screenshot
-    rofi-vpn
+    networkmanagerapplet # nm-connection-editor, opened from the Wi-Fi menu and waybar
+    libqalculate # qalc, used by the launcher's calculator tab
+    # Menus live in rofi/config/scripts; calc and emoji are the launcher's extra tabs
+    (rofi.override {
+      plugins = [
+        rofi-calc
+        rofi-emoji
+      ];
+    })
   ];
 }

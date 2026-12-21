@@ -1,0 +1,6 @@
+// Single input (passwords, askpass).
+@import "base.rasi"
+
+window   { width: 440px; }
+mainbox  { children: [ "inputbar", "message" ]; }
+entry    { placeholder: ""; }

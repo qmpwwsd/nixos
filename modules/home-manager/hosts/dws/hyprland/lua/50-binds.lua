@@ -1,76 +1,95 @@
 local v = require("vars")
 local dsp = hl.dsp
 
-local function key(mods, k)
-  return mods == "" and k or (mods .. " + " .. k)
-end
-local function bind(mods, k, action, opts)
-  hl.bind(key(mods, k), action, opts)
+-- bind(mods, key, action, desc, opts)
+-- desc is "Category: what it does", shown by the Super+? help (rofi-keys).
+-- A "|label" suffix replaces the key in the help, for one row standing in for
+-- a family of binds; binds without desc are left out of the help.
+local function bind(mods, k, action, desc, opts)
+  opts = opts or {}
+  opts.description = desc
+  hl.bind(mods == "" and k or (mods .. " + " .. k), action, opts)
 end
 
 local M = v.mod
+local MS = M .. " + SHIFT"
+local MC = M .. " + CTRL"
 
--- Apps and window actions
-bind(M, "Escape", dsp.exec_cmd(v.shutdown))
-bind(M, "Z", dsp.exec_cmd(v.terminal))
-bind(M, "E", dsp.exec_cmd(v.fileManager))
-bind(M, "SPACE", dsp.exec_cmd(v.menu))
-bind(M, "Q", dsp.window.close())
-bind(M, "M", dsp.exit())
-bind(M, "G", dsp.window.float({ action = "toggle" }))
-bind(M, "P", dsp.window.pseudo())       -- dwindle
-bind(M, "V", dsp.layout("togglesplit")) -- dwindle
-bind(M, "F", dsp.window.fullscreen())
+-- Help
+bind(MS, "slash", dsp.exec_cmd(v.keys), "Help: Show all shortcuts|Super + ?")
 
--- Focus / swap / resize with Vim motions
+-- Apps
+bind(M, "SPACE", dsp.exec_cmd(v.menu), "Apps: Launcher (apps, run, windows, calc, emoji)")
+bind(M, "Z", dsp.exec_cmd(v.terminal), "Apps: Terminal (ghostty)")
+bind(M, "E", dsp.exec_cmd(v.fileManager), "Apps: File manager (yazi)")
+
+-- Windows
+bind(M, "Q", dsp.window.close(), "Windows: Close")
+bind(M, "F", dsp.window.fullscreen(), "Windows: Fullscreen")
+bind(M, "G", dsp.window.float({ action = "toggle" }), "Windows: Toggle floating")
+bind(M, "P", dsp.window.pseudo(), "Windows: Pseudo-tile")
+bind(M, "V", dsp.layout("togglesplit"), "Windows: Toggle split direction")
+bind(M, "mouse:272", dsp.window.drag(), "Windows: Move with mouse|Super + Left drag", { mouse = true })
+bind(M, "mouse:273", dsp.window.resize(), "Windows: Resize with mouse|Super + Right drag", { mouse = true })
+
+-- Focus / swap / resize with Vim motions (one help row per family)
 local dirs = { H = "left", L = "right", K = "up", J = "down" }
 local resize = { H = { -60, 0 }, L = { 60, 0 }, K = { 0, -60 }, J = { 0, 60 } }
 for k, dir in pairs(dirs) do
-  bind(M, k, dsp.focus({ direction = dir }))
-  bind(M .. " + SHIFT", k, dsp.window.swap({ direction = dir }))
-  bind(M .. " + CTRL", k, dsp.window.resize({ x = resize[k][1], y = resize[k][2], relative = true }))
+  local first = k == "H"
+  bind(M, k, dsp.focus({ direction = dir }), first and "Windows: Focus left/down/up/right|Super + H J K L" or nil)
+  bind(MS, k, dsp.window.swap({ direction = dir }), first and "Windows: Swap with neighbour|Super + Shift + H J K L" or nil)
+  bind(MC, k, dsp.window.resize({ x = resize[k][1], y = resize[k][2], relative = true }),
+    first and "Windows: Resize|Super + Ctrl + H J K L" or nil)
 end
 
 -- Workspaces 1-10 on SUPER+[0-9], 11-20 with CTRL; add SHIFT to move the window
 for i = 1, 10 do
   local k = tostring(i % 10)
-  bind(M, k, dsp.focus({ workspace = i }))
-  bind(M .. " + CTRL", k, dsp.focus({ workspace = i + 10 }))
-  bind(M .. " + SHIFT", k, dsp.window.move({ workspace = i }))
-  bind(M .. " + SHIFT + CTRL", k, dsp.window.move({ workspace = i + 10 }))
+  local first = i == 1
+  bind(M, k, dsp.focus({ workspace = i }), first and "Workspaces: Go to 1–10|Super + 1…0" or nil)
+  bind(MC, k, dsp.focus({ workspace = i + 10 }), first and "Workspaces: Go to 11–20|Super + Ctrl + 1…0" or nil)
+  bind(MS, k, dsp.window.move({ workspace = i }), first and "Workspaces: Move window to 1–10|Super + Shift + 1…0" or nil)
+  bind(MS .. " + CTRL", k, dsp.window.move({ workspace = i + 10 }),
+    first and "Workspaces: Move window to 11–20|Super + Shift + Ctrl + 1…0" or nil)
 end
-
--- Scratchpad
-bind(M, "S", dsp.workspace.toggle_special("magic"))
-bind(M .. " + SHIFT", "S", dsp.window.move({ workspace = "special:magic" }))
-
--- Scroll through existing workspaces
-bind(M, "mouse_down", dsp.focus({ workspace = "e+1" }))
+bind(M, "mouse_down", dsp.focus({ workspace = "e+1" }), "Workspaces: Next / previous|Super + Scroll")
 bind(M, "mouse_up", dsp.focus({ workspace = "e-1" }))
+bind(M, "S", dsp.workspace.toggle_special("magic"), "Workspaces: Toggle scratchpad")
+bind(MS, "S", dsp.window.move({ workspace = "special:magic" }), "Workspaces: Move window to scratchpad")
 
--- Move/resize windows with LMB/RMB drag
-bind(M, "mouse:272", dsp.window.drag(), { mouse = true })
-bind(M, "mouse:273", dsp.window.resize(), { mouse = true })
+-- Menus
+bind(MS, "N", dsp.exec_cmd(v.wifi), "Menus: Wi-Fi")
+bind(MS, "B", dsp.exec_cmd(v.bluetooth), "Menus: Bluetooth")
+bind(MS, "V", dsp.exec_cmd(v.clipboard), "Menus: Clipboard history")
+bind(MS, "W", dsp.exec_cmd(v.wallpaper), "Menus: Wallpaper")
+bind(MS, "C", dsp.exec_cmd(v.colorpicker), "Menus: Color picker")
+bind(M, "W", dsp.exec_cmd("pkill -SIGUSR1 waybar"), "Menus: Show / hide the bar")
 
--- Waybar, screenshots, wallpaper, color picker
-bind(M, "W", dsp.exec_cmd("pkill -SIGUSR1 waybar"))
-bind(M, "Print", dsp.exec_cmd(v.screenshot))
-bind(M .. " + SHIFT", "Print", dsp.exec_cmd("grimblast --notify save area"))
-bind(M .. " + ALT", "Print", dsp.exec_cmd("grimblast --notify save active"))
-bind(M .. " + SHIFT", "W", dsp.exec_cmd(v.wallpaper))
-bind(M .. " + SHIFT", "C", dsp.exec_cmd(v.colorpicker))
+-- Screenshots: flameshot by default, grimblast for instant no-UI captures
+bind("", "Print", dsp.exec_cmd("flameshot gui"), "Capture: Screenshot with editor (flameshot)")
+bind("SHIFT", "Print", dsp.exec_cmd("grimblast --notify copysave output"), "Capture: Screenshot of this monitor")
+bind(M, "Print", dsp.exec_cmd("grimblast --notify copysave area"), "Capture: Screenshot of an area (instant)")
+bind(M .. " + ALT", "Print", dsp.exec_cmd("grimblast --notify copysave active"), "Capture: Screenshot of the window")
+bind(M, "R", dsp.exec_cmd(v.record), "Capture: Record screen (press again to stop)")
+
+-- Session
+bind(M, "Escape", dsp.exec_cmd(v.power), "Session: Power menu")
+bind(M, "M", dsp.exit(), "Session: Quit Hyprland")
 
 -- Media keys (work on the lock screen; volume/brightness repeat while held)
 local held = { locked = true, repeating = true }
-bind("", "XF86AudioRaiseVolume", dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"), held)
-bind("", "XF86AudioLowerVolume", dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"), held)
-bind("", "XF86AudioMute", dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"), held)
-bind("", "XF86AudioMicMute", dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"), held)
-bind("", "XF86MonBrightnessUp", dsp.exec_cmd("brightnessctl s 10%+"), held)
-bind("", "XF86MonBrightnessDown", dsp.exec_cmd("brightnessctl s 10%-"), held)
+bind("", "XF86AudioRaiseVolume", dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"),
+  "Media: Volume up / down|Volume keys", held)
+bind("", "XF86AudioLowerVolume", dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"), nil, held)
+bind("", "XF86AudioMute", dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"), "Media: Mute|Mute key", held)
+bind("", "XF86AudioMicMute", dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),
+  "Media: Mute microphone|Mic mute key", held)
+bind("", "XF86MonBrightnessUp", dsp.exec_cmd("brightnessctl s 10%+"), "Media: Brightness up / down|Brightness keys", held)
+bind("", "XF86MonBrightnessDown", dsp.exec_cmd("brightnessctl s 10%-"), nil, held)
 
 local locked = { locked = true }
-bind("", "XF86AudioNext", dsp.exec_cmd("playerctl next"), locked)
-bind("", "XF86AudioPause", dsp.exec_cmd("playerctl play-pause"), locked)
-bind("", "XF86AudioPlay", dsp.exec_cmd("playerctl play-pause"), locked)
-bind("", "XF86AudioPrev", dsp.exec_cmd("playerctl previous"), locked)
+bind("", "XF86AudioPlay", dsp.exec_cmd("playerctl play-pause"), "Media: Play / pause|Play key", locked)
+bind("", "XF86AudioPause", dsp.exec_cmd("playerctl play-pause"), nil, locked)
+bind("", "XF86AudioNext", dsp.exec_cmd("playerctl next"), "Media: Next / previous track|Next / Prev keys", locked)
+bind("", "XF86AudioPrev", dsp.exec_cmd("playerctl previous"), nil, locked)

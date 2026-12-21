@@ -1,0 +1,6 @@
+// Status menus (Wi-Fi, Bluetooth, battery, clipboard): header + action list.
+@import "base.rasi"
+
+window   { width: 480px; }
+entry    { placeholder: "Filter"; }
+listview { lines: 10; }

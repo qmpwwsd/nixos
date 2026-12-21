@@ -1,0 +1,16 @@
+// Wallpaper picker: thumbnail grid, names hidden (still searchable).
+@import "base.rasi"
+
+window   { width: 1080px; }
+entry    { placeholder: "Search wallpapers"; }
+listview { columns: 5; lines: 3; spacing: 12px; fixed-height: true; }
+element  {
+    orientation:    vertical;
+    padding:        6px;
+    border:         2px;
+    border-color:   transparent;
+    border-radius:  10px;
+}
+element selected.normal { background-color: @overlay; border-color: @accent; }
+element-icon { size: 180px; horizontal-align: 0.5; }
+element-text { horizontal-align: 0.5; font: "JetBrainsMono Nerd Font 8"; text-color: @muted; }

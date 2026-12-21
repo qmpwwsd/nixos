@@ -1,6 +1,32 @@
-
-//@theme "/nix/store/g4q0z58bp706d7b5zb6a7qxqgar5wx4y-rofi-1.7.5+wayland3/share/rofi/themes/fancy.rasi"
-
-//@theme "/nix/store/g4q0z58bp706d7b5zb6a7qxqgar5wx4y-rofi-1.7.5+wayland3/share/rofi/themes/material.rasi"
-
-@theme "/nix/store/g4q0z58bp706d7b5zb6a7qxqgar5wx4y-rofi-1.7.5+wayland3/share/rofi/themes/Arc-Dark.rasi"
+// Default for any plain `rofi` call; the menu scripts pick their own layout.
+configuration {
+    modes:                "drun,run,window,calc,emoji";
+    show-icons:           true;
+    icon-theme:           "Papirus-Dark";
+    terminal:             "ghostty";
+    drun-display-format:  "{name}<span weight='light' alpha='55%'>  {generic}</span>";
+    window-format:        "{c}  ·  {t}";
+    display-drun:         "󰀻  Apps";
+    display-run:          "󰆍  Run";
+    display-window:       "󱂬  Windows";
+    display-calc:         "󰃬  Calc";
+    display-emoji:        "󰇵  Emoji";
+    matching:             "fuzzy";
+    sort:                 true;
+    sorting-method:       "fzf";
+    hover-select:         true;
+    me-select-entry:      "";
+    me-accept-entry:      "MousePrimary";
+    kb-cancel:            "Escape,Control+g,Control+bracketleft";
+    kb-mode-next:         "Tab,Control+l";
+    kb-mode-previous:     "ISO_Left_Tab,Control+h";
+    kb-element-next:      "";
+    kb-element-prev:      "";
+    kb-row-down:          "Down,Control+j,Control+n";
+    kb-row-up:            "Up,Control+k,Control+p";
+    kb-remove-to-eol:     "";
+    kb-remove-char-back:  "BackSpace,Shift+BackSpace";
+    kb-mode-complete:     "";
+    kb-accept-entry:      "Return,KP_Enter";
+}
+@theme "themes/launcher.rasi"
