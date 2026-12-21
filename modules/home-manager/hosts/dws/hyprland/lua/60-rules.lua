@@ -37,6 +37,7 @@ rule({ name = "feh", match = { class = "^(feh)$" }, float = true, move = "0 0" }
 -- App -> workspace
 local placement = {
   firefox = "2",
+  ["zen-beta"] = "2",
   ["google-chrome"] = "2",
   telegram = "5",
   discord = "5",

@@ -18,17 +18,39 @@ local MC = M .. " + CTRL"
 -- Help
 bind(MS, "slash", dsp.exec_cmd(v.keys), "Help: Show all shortcuts|Super + ?")
 
+-- Desktop shell (Caelestia; in Waybar, notifications reopen the last one)
+bind(M, "D", dsp.exec_cmd(v.dashboard), "Shell: Dashboard (Caelestia)")
+bind(M, "N", dsp.exec_cmd(v.notifications), "Shell: Notifications")
+bind(M .. " + ALT", "N", dsp.exec_cmd(v.notificationsClear), "Shell: Clear notifications")
+bind(MC, "N", dsp.exec_cmd(v.dnd), "Shell: Do not disturb on / off")
+bind(M, "W", dsp.exec_cmd(v.bar), "Shell: Show / hide the bar")
+
 -- Apps
 bind(M, "SPACE", dsp.exec_cmd(v.menu), "Apps: Launcher (apps, run, windows, calc, emoji)")
 bind(M, "Z", dsp.exec_cmd(v.terminal), "Apps: Terminal (ghostty)")
+bind(M, "RETURN", dsp.exec_cmd(v.terminal), "Apps: Terminal (ghostty)")
+bind(M, "B", dsp.exec_cmd(v.browser), "Apps: Browser (Zen)")
 bind(M, "E", dsp.exec_cmd(v.fileManager), "Apps: File manager (yazi)")
+bind(MS, "A", dsp.exec_cmd(v.mixer), "Apps: Audio mixer (pavucontrol)")
+bind(M, "period", dsp.exec_cmd(v.emoji), "Apps: Emoji picker|Super + .")
+bind(M, "equal", dsp.exec_cmd(v.calc), "Apps: Calculator|Super + =")
 
 -- Windows
 bind(M, "Q", dsp.window.close(), "Windows: Close")
+bind(MS, "Q", dsp.window.kill(), "Windows: Force quit (click a window)")
 bind(M, "F", dsp.window.fullscreen(), "Windows: Fullscreen")
+bind(MS, "F", dsp.window.fullscreen({ mode = "maximized" }), "Windows: Maximise (keep bar and gaps)")
 bind(M, "G", dsp.window.float({ action = "toggle" }), "Windows: Toggle floating")
+bind(M, "C", dsp.window.center(), "Windows: Centre floating window")
+bind(MS, "P", dsp.window.pin(), "Windows: Pin floating window to all workspaces")
 bind(M, "P", dsp.window.pseudo(), "Windows: Pseudo-tile")
 bind(M, "V", dsp.layout("togglesplit"), "Windows: Toggle split direction")
+bind("ALT", "TAB", function()
+  hl.dispatch(dsp.window.cycle_next())
+  hl.dispatch(dsp.window.bring_to_top())
+end, "Windows: Cycle windows on this workspace|Alt + Tab")
+bind(M, "T", dsp.group.toggle(), "Windows: Tab group on / off")
+bind(M .. " + ALT", "TAB", dsp.group.next(), "Windows: Next tab in group|Super + Alt + Tab")
 bind(M, "mouse:272", dsp.window.drag(), "Windows: Move with mouse|Super + Left drag", { mouse = true })
 bind(M, "mouse:273", dsp.window.resize(), "Windows: Resize with mouse|Super + Right drag", { mouse = true })
 
@@ -55,6 +77,11 @@ for i = 1, 10 do
 end
 bind(M, "mouse_down", dsp.focus({ workspace = "e+1" }), "Workspaces: Next / previous|Super + Scroll")
 bind(M, "mouse_up", dsp.focus({ workspace = "e-1" }))
+bind(M, "bracketright", dsp.focus({ workspace = "e+1" }), "Workspaces: Next / previous|Super + ] / [")
+bind(M, "bracketleft", dsp.focus({ workspace = "e-1" }))
+bind(M, "TAB", dsp.focus({ workspace = "previous" }), "Workspaces: Back to the last one|Super + Tab")
+bind(M, "O", dsp.focus({ monitor = "+1" }), "Workspaces: Focus the other monitor")
+bind(MS, "O", dsp.window.move({ monitor = "+1" }), "Workspaces: Move window to the other monitor")
 bind(M, "S", dsp.workspace.toggle_special("magic"), "Workspaces: Toggle scratchpad")
 bind(MS, "S", dsp.window.move({ workspace = "special:magic" }), "Workspaces: Move window to scratchpad")
 
@@ -64,7 +91,6 @@ bind(MS, "B", dsp.exec_cmd(v.bluetooth), "Menus: Bluetooth")
 bind(MS, "V", dsp.exec_cmd(v.clipboard), "Menus: Clipboard history")
 bind(MS, "W", dsp.exec_cmd(v.wallpaper), "Menus: Wallpaper")
 bind(MS, "C", dsp.exec_cmd(v.colorpicker), "Menus: Color picker")
-bind(M, "W", dsp.exec_cmd("pkill -SIGUSR1 waybar"), "Menus: Show / hide the bar")
 
 -- Screenshots: flameshot by default, grimblast for instant no-UI captures
 bind("", "Print", dsp.exec_cmd("flameshot gui"), "Capture: Screenshot with editor (flameshot)")
@@ -75,7 +101,9 @@ bind(M, "R", dsp.exec_cmd(v.record), "Capture: Record screen (press again to sto
 
 -- Session
 bind(M, "Escape", dsp.exec_cmd(v.power), "Session: Power menu")
-bind(M, "M", dsp.exit(), "Session: Quit Hyprland")
+bind(MS, "D", dsp.exec_cmd("desktop-shell toggle"), "Session: Switch desktop shell (Waybar / Caelestia)")
+bind(M .. " + ALT", "L", dsp.exec_cmd(v.lock), "Session: Lock screen")
+bind(MS, "M", dsp.exit(), "Session: Quit Hyprland")
 
 -- Media keys (work on the lock screen; volume/brightness repeat while held)
 local held = { locked = true, repeating = true }

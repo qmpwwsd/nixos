@@ -3,7 +3,7 @@
 {
   services = {
     dunst = {
-      enable = true;
+      enable = true; # D-Bus activated; stopped by desktop-shell in Caelestia
       settings = {
         colors = {
           background = "#1a1b26d9";

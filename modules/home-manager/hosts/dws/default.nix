@@ -2,6 +2,9 @@
 
 {
   imports = [
+    ./desktop-shell.nix
+    ./caelestia.nix
+    ./zen-browser.nix
     ./asdf
     ./dunst
     ./hyprland
@@ -9,6 +12,9 @@
     ./waybar
     ./flameshot.nix
   ];
+
+  # Desktop shell for the Hyprland session: "waybar" or "caelestia"
+  qmpwwsd.desktop.shell = "waybar";
 
   # Config-only apps: ~/.config/<app> -> hosts/dws/<app>/config
   dotfiles.host = [
@@ -21,6 +27,7 @@
   home.packages = with pkgs; [
     awww # `awww img` is used by the wallpaper script
     bibata-cursors
+    papirus-icon-theme # icons for rofi, dunst and Caelestia (Papirus-Dark)
     brightnessctl
     grimblast # instant screenshots without the flameshot UI
     slurp

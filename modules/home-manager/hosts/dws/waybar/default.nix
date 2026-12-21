@@ -9,7 +9,7 @@ let
 in
 {
   programs.waybar = {
-    enable = true;
+    enable = true; # started by desktop-shell.nix, not at login directly
     style = ./style.css;
     settings.mainBar = {
       layer = "top";
