@@ -1,4 +1,0 @@
-# Global tool versions (linked to ~/.tool-versions).
-# Project-level .tool-versions files override these.
-# "latest" is not valid here: pin concrete versions, e.g. `asdf set -u nodejs latest`.
-nodejs 24.1.0

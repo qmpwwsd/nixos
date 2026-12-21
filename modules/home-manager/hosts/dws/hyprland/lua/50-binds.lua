@@ -32,6 +32,11 @@ bind(M, "RETURN", dsp.exec_cmd(v.terminal), "Apps: Terminal (ghostty)")
 bind(M, "B", dsp.exec_cmd(v.browser), "Apps: Browser (Zen)")
 bind(M, "E", dsp.exec_cmd(v.fileManager), "Apps: File manager (yazi)")
 bind(MS, "A", dsp.exec_cmd(v.mixer), "Apps: Audio mixer (pavucontrol)")
+-- Main apps: jump to the window if open, otherwise start it
+for _, app in ipairs(v.apps) do
+  bind(M .. " + ALT", app.key, dsp.exec_cmd("focus-or-launch '" .. app.class .. "' " .. app.cmd),
+    "Apps: " .. app.name .. " (focus or open)")
+end
 bind(M, "period", dsp.exec_cmd(v.emoji), "Apps: Emoji picker|Super + .")
 bind(M, "equal", dsp.exec_cmd(v.calc), "Apps: Calculator|Super + =")
 

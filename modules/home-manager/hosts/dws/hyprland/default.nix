@@ -1,11 +1,32 @@
-{ ... }:
+{ pkgs, ... }:
 
+let
+  # focus-or-launch <class-regex> <command...>: focus the app's window if it is
+  # open (switching to its workspace), otherwise start it. Used by the app
+  # shortcuts in lua/50-binds.lua; the regex is matched case-insensitively.
+  focus-or-launch = pkgs.writeShellApplication {
+    name = "focus-or-launch";
+    runtimeInputs = [ pkgs.jq ];
+    text = ''
+      class="''${1:?usage: focus-or-launch <class-regex> <command...>}"
+      shift
+      addr=$(hyprctl clients -j |
+        jq -r --arg re "$class" 'first(.[] | select(.class | test($re; "i")) | .address) // empty')
+      if [ -n "$addr" ]; then
+        exec hyprctl dispatch "hl.dsp.focus({ window = \"address:$addr\" })"
+      fi
+      exec "$@"
+    '';
+  };
+in
 {
   imports = [
     ./main.nix
     ./hyprlock.nix
     ./hypridle.nix
   ];
+
+  home.packages = [ focus-or-launch ];
 
   # Session services, started with hyprland-session.target
   # (replaces the old exec-once lines).

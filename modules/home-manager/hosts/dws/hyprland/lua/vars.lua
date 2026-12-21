@@ -32,6 +32,17 @@ return {
   emoji = home .. "/.config/rofi/scripts/rofi-launcher emoji",
   calc = home .. "/.config/rofi/scripts/rofi-launcher calc",
 
+  -- Main apps on Super+Alt+<key>, focused if already open (focus-or-launch,
+  -- hyprland/default.nix). class: regex for the window class (hyprctl clients)
+  apps = {
+    { key = "B", name = "Browser (Zen)", class = "^zen", cmd = "zen-beta" },
+    { key = "T", name = "Telegram", class = "^org\\.telegram\\.desktop$", cmd = "Telegram" },
+    { key = "D", name = "Discord", class = "^discord$", cmd = "discord" },
+    { key = "F", name = "Figma", class = "^figma-linux$", cmd = "figma-linux" },
+    { key = "O", name = "Obsidian", class = "^obsidian$", cmd = "obsidian" },
+    { key = "S", name = "Spotify", class = "^spotify$", cmd = "spotify" },
+    { key = "P", name = "1Password", class = "^1password$", cmd = "1password" },
+  },
   browser = "zen-beta",
   mixer = "pavucontrol",
   lock = "loginctl lock-session", -- hypridle runs hyprlock

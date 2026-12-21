@@ -52,12 +52,6 @@ in
     # Searchable, synced shell history on Ctrl+R and Up
     atuin.enable = true;
 
-    # Prompt (Tokyo Night theme, shared by both shells)
-    oh-my-posh = {
-      enable = true;
-      settings = builtins.fromTOML (builtins.readFile ./tokyonight.omp.toml);
-    };
-
     # ls replacement; adds ls/ll/la/lt/lla aliases
     eza = {
       enable = true;

@@ -34,17 +34,14 @@ rule({
 })
 rule({ name = "feh", match = { class = "^(feh)$" }, float = true, move = "0 0" })
 
--- App -> workspace
+-- App -> workspace (exact classes from `hyprctl clients`; (?i) ignores case)
 local placement = {
-  firefox = "2",
-  ["zen-beta"] = "2",
-  ["google-chrome"] = "2",
-  telegram = "5",
-  discord = "5",
-  notion = "6",
-  obsidian = "6",
-  spotify = "8",
+  browser = { "^(firefox|zen-beta|google-chrome)$", "2" },
+  chat = { "^(org\\.telegram\\.desktop|discord)$", "5" },
+  notes = { "(?i)^(notion|obsidian)$", "6" },
+  design = { "^figma-linux$", "7" },
+  music = { "(?i)^spotify$", "8" },
 }
-for class, ws in pairs(placement) do
-  rule({ name = "ws-" .. class, match = { class = class }, workspace = ws })
+for name, p in pairs(placement) do
+  rule({ name = "ws-" .. name, match = { class = p[1] }, workspace = p[2] })
 end

@@ -3,5 +3,5 @@
 hl.on("hyprland.start", function()
   hl.exec_cmd("ghostty", { workspace = "1 silent" })
   hl.exec_cmd("zen-beta")         -- placed on 2 by a window rule
-  hl.exec_cmd("telegram-desktop") -- placed on 5 by a window rule
+  hl.exec_cmd("Telegram")         -- placed on 5 by a window rule
 end)
