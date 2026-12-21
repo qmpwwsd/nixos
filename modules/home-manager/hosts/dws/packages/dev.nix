@@ -3,7 +3,6 @@
 {
   home.packages = with pkgs; [
     # Toolchains (global baseline; prefer per-project devShells + direnv)
-    asdf-vm
     cargo
     clang-tools
     gcc
@@ -13,12 +12,10 @@
     nodejs
     pnpm
 
-
     # Git
     gama # GitHub Actions
     gitnr # .gitignore generator
     koji # commit helper
-    lazygit
     meld
     semantic-release
     serie # commit graph

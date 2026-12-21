@@ -1,7 +1,11 @@
 # yazi.toml
 {
   mgr = {
-    ratio = [ 2 3 6 ];
+    ratio = [
+      2
+      3
+      6
+    ];
     sort_by = "alphabetical";
     sort_sensitive = false;
     sort_dir_first = true;
@@ -20,61 +24,205 @@
 
   opener = {
     edit = [
-      { run = ''nvim "$@"''; desc = "nvim"; block = true; }
-      { run = ''meld "$@"''; desc = "meld (diff)"; orphan = true; }
+      {
+        run = ''nvim "$@"'';
+        desc = "nvim";
+        block = true;
+      }
+      {
+        run = ''meld "$@"'';
+        desc = "meld (diff)";
+        orphan = true;
+      }
     ];
-    open = [ { run = ''xdg-open "$1"''; desc = "Open"; orphan = true; } ];
+    open = [
+      {
+        run = ''xdg-open "$1"'';
+        desc = "Open";
+        orphan = true;
+      }
+    ];
     image = [
-      { run = ''nsxiv -a "$@"''; desc = "nsxiv"; orphan = true; }
-      { run = ''gimp "$@"''; desc = "GIMP"; orphan = true; }
+      {
+        run = ''nsxiv -a "$@"'';
+        desc = "nsxiv";
+        orphan = true;
+      }
+      {
+        run = ''gimp "$@"'';
+        desc = "GIMP";
+        orphan = true;
+      }
     ];
     play = [
-      { run = ''mpv --force-window "$@"''; desc = "mpv"; orphan = true; }
-      { run = ''mediainfo "$1"; echo "Press enter to exit"; read _''; desc = "Media info"; block = true; }
+      {
+        run = ''mpv --force-window "$@"'';
+        desc = "mpv";
+        orphan = true;
+      }
+      {
+        run = ''mediainfo "$1"; echo "Press enter to exit"; read _'';
+        desc = "Media info";
+        block = true;
+      }
     ];
     document = [
-      { run = ''okular "$@"''; desc = "Okular"; orphan = true; }
-      { run = ''libreoffice "$@"''; desc = "LibreOffice"; orphan = true; }
+      {
+        run = ''okular "$@"'';
+        desc = "Okular";
+        orphan = true;
+      }
+      {
+        run = ''libreoffice "$@"'';
+        desc = "LibreOffice";
+        orphan = true;
+      }
     ];
     extract = [
-      { run = ''ouch decompress -y "$@"''; desc = "Extract here"; }
-      { run = ''file-roller "$1"''; desc = "Archive manager"; orphan = true; }
+      {
+        run = ''ouch decompress -y "$@"'';
+        desc = "Extract here";
+      }
+      {
+        run = ''file-roller "$1"'';
+        desc = "Archive manager";
+        orphan = true;
+      }
     ];
     reveal = [
-      { run = ''xdg-open "$(dirname "$1")"''; desc = "Open folder"; orphan = true; }
-      { run = ''exiftool "$1"; echo "Press enter to exit"; read _''; desc = "Show EXIF"; block = true; }
+      {
+        run = ''xdg-open "$(dirname "$1")"'';
+        desc = "Open folder";
+        orphan = true;
+      }
+      {
+        run = ''exiftool "$1"; echo "Press enter to exit"; read _'';
+        desc = "Show EXIF";
+        block = true;
+      }
     ];
   };
 
   open.rules = [
-    { url = "*/"; use = [ "edit" "open" "reveal" ]; }
-    { mime = "text/*"; use = [ "edit" "reveal" ]; }
-    { mime = "application/{json,javascript,x-ndjson,toml,yaml,xml}"; use = [ "edit" "reveal" ]; }
-    { mime = "inode/empty"; use = [ "edit" "reveal" ]; }
-    { mime = "image/*"; use = [ "image" "open" "reveal" ]; }
-    { mime = "{audio,video}/*"; use = [ "play" "reveal" ]; }
-    { mime = "application/pdf"; use = [ "document" "reveal" ]; }
-    { mime = "application/{msword,ms-*,vnd.openxmlformats-officedocument.*,vnd.oasis.opendocument.*}"; use = [ "document" "reveal" ]; }
-    { mime = "application/{zip,gzip,x-tar,x-bzip*,x-7z-compressed,x-rar,xz,zstd,java-archive}"; use = [ "extract" "reveal" ]; }
-    { url = "*"; use = [ "open" "reveal" ]; }
+    {
+      url = "*/";
+      use = [
+        "edit"
+        "open"
+        "reveal"
+      ];
+    }
+    {
+      mime = "text/*";
+      use = [
+        "edit"
+        "reveal"
+      ];
+    }
+    {
+      mime = "application/{json,javascript,x-ndjson,toml,yaml,xml}";
+      use = [
+        "edit"
+        "reveal"
+      ];
+    }
+    {
+      mime = "inode/empty";
+      use = [
+        "edit"
+        "reveal"
+      ];
+    }
+    {
+      mime = "image/*";
+      use = [
+        "image"
+        "open"
+        "reveal"
+      ];
+    }
+    {
+      mime = "{audio,video}/*";
+      use = [
+        "play"
+        "reveal"
+      ];
+    }
+    {
+      mime = "application/pdf";
+      use = [
+        "document"
+        "reveal"
+      ];
+    }
+    {
+      mime = "application/{msword,ms-*,vnd.openxmlformats-officedocument.*,vnd.oasis.opendocument.*}";
+      use = [
+        "document"
+        "reveal"
+      ];
+    }
+    {
+      mime = "application/{zip,gzip,x-tar,x-bzip*,x-7z-compressed,x-rar,xz,zstd,java-archive}";
+      use = [
+        "extract"
+        "reveal"
+      ];
+    }
+    {
+      url = "*";
+      use = [
+        "open"
+        "reveal"
+      ];
+    }
   ];
 
   plugin = {
     prepend_fetchers = [
-      { url = "*"; run = "git"; group = "git"; }
-      { url = "*/"; run = "git"; group = "git"; }
+      {
+        url = "*";
+        run = "git";
+        group = "git";
+      }
+      {
+        url = "*/";
+        run = "git";
+        group = "git";
+      }
     ];
 
     prepend_previewers = [
-      { url = "*.md"; run = "glow"; }
-      { mime = "text/csv"; run = "miller"; }
-      { mime = "application/{*zip,tar,bzip2,7z*,rar,xz,zstd,java-archive}"; run = "ouch"; }
-      { mime = "application/{msword,ms-*,openxmlformats-officedocument.*,oasis.opendocument.*}"; run = "office"; }
-      { mime = "{audio,video,image}/*"; run = "mediainfo"; }
+      {
+        url = "*.md";
+        run = "glow";
+      }
+      {
+        mime = "text/csv";
+        run = "miller";
+      }
+      {
+        mime = "application/{*zip,tar,bzip2,7z*,rar,xz,zstd,java-archive}";
+        run = "ouch";
+      }
+      {
+        mime = "application/{msword,ms-*,openxmlformats-officedocument.*,oasis.opendocument.*}";
+        run = "office";
+      }
+      {
+        mime = "{audio,video,image}/*";
+        run = "mediainfo";
+      }
     ];
     prepend_preloaders = [
-      { mime = "application/{msword,ms-*,openxmlformats-officedocument.*,oasis.opendocument.*}"; run = "office"; }
-      { mime = "{audio,video,image}/*"; run = "mediainfo"; }
+      {
+        mime = "application/{msword,ms-*,openxmlformats-officedocument.*,oasis.opendocument.*}";
+        run = "office";
+      }
+      {
+        mime = "{audio,video,image}/*";
+        run = "mediainfo";
+      }
     ];
   };
 }

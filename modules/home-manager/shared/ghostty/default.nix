@@ -11,7 +11,10 @@
       theme = "TokyoNight Night";
       font-family = "Fira Code";
       font-size = 14;
-      font-feature = [ "-calt" "-liga" ]; # kitty: disable_ligatures always
+      font-feature = [
+        "-calt"
+        "-liga"
+      ]; # kitty: disable_ligatures always
 
       background-opacity = 0.85;
       background-blur = 10;

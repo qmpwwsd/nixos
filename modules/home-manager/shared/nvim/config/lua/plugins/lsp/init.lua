@@ -11,7 +11,7 @@ local servers = {
   "html",
   "jsonls",
   "lua_ls",
-  "nil_ls",
+  "nixd",
   "rust_analyzer",
   "tailwindcss",
   "vtsls",

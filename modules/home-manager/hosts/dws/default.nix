@@ -5,7 +5,8 @@
     ./desktop-shell.nix
     ./caelestia.nix
     ./zen-browser.nix
-    ./asdf
+    ./mise.nix
+    ./secrets.nix
     ./dunst
     ./hyprland
     ./packages

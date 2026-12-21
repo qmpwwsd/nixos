@@ -16,6 +16,7 @@
 
     # Core CLI
     age # encryption
+    sops # edit encrypted secrets (secrets/, .sops.yaml)
     dasel # data structure processor
     eget # GitHub release downloader
     gh
@@ -35,6 +36,33 @@
     vhs # terminal recorder
     xh # HTTP client
     yq
+
+    # Nix (nh already brings nix-output-monitor for builds)
+    nvd # diff two generations: nvd diff /run/booted-system /run/current-system
+    nix-tree # browse a closure's dependencies
+    nix-diff # why two derivations differ
+    nixfmt # formatter (also `nix fmt` in this repo)
+    statix # lints
+    deadnix # unused code
+    nixd # language server, used by neovim
+
+    # Disk and processes
+    dust # du as a tree
+    duf # df as a table
+    procs # ps with search and tree
+    lsof # open files and ports
+
+    # Scripts and CI
+    shellcheck
+    shfmt
+    just # task runner
+    actionlint # GitHub Actions workflows
+    difftastic # structural diffs (difft), also in lazygit
+
+    # Containers and APIs
+    dive # inspect image layers
+    trivy # vulnerability scanner
+    grpcurl
 
     # Archives
     ouch

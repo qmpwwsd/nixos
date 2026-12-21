@@ -34,6 +34,11 @@
       url = "github:caelestia-dots/shell";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # Encrypted secrets in the repo (secrets/, keys in .sops.yaml)
+    sops-nix = {
+      url = "github:Mic92/sops-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     zen-browser = {
       url = "github:0xc000022070/zen-browser-flake";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -125,7 +130,37 @@
       email = "dreamwinamounts.dev@gmail.com";
     in
     {
-      formatter = forAllSystems (system: nixpkgs.legacyPackages.${system}.nixfmt);
+      # `nix fmt` formats the whole repo
+      formatter = forAllSystems (system: nixpkgs.legacyPackages.${system}.nixfmt-tree);
+
+      # `nix flake check` (CI and the pre-commit hook run the same): formatting,
+      # statix lints (statix.toml) and unused code (deadnix; unused module
+      # arguments like `pkgs` are fine).
+      checks = forAllSystems (
+        system:
+        let
+          pkgs = nixpkgs.legacyPackages.${system};
+        in
+        {
+          lint =
+            pkgs.runCommand "lint"
+              {
+                nativeBuildInputs = with pkgs; [
+                  nixfmt
+                  statix
+                  deadnix
+                  findutils
+                ];
+              }
+              ''
+                cd ${self}
+                find . -name '*.nix' -not -path './.direnv/*' -print0 | xargs -0 nixfmt --check
+                statix check .
+                deadnix --no-lambda-pattern-names --fail .
+                touch $out
+              '';
+        }
+      );
 
       nixosConfigurations.dws = createNixOS {
         system = "x86_64-linux";
