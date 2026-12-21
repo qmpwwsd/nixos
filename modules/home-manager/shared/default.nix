@@ -6,7 +6,7 @@
     ./nvim
     ./ssh
     ./yazi
-    ./zsh
+    ./shell # fish (default) + zsh
   ];
 
   # Config-only apps: ~/.config/<app> -> shared/<app>/config

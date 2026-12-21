@@ -18,7 +18,6 @@
   environment.systemPackages = [ pkgs.sddm-astronaut ];
 
   programs = {
-    zsh.enable = true;
     hyprland = {
       enable = true;
       xwayland.enable = true;
