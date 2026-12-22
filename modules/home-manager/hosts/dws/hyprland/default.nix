@@ -28,6 +28,12 @@ in
 
   home.packages = [ focus-or-launch ];
 
+  # Electron apps (1Password, Discord, Obsidian, ...) on native Wayland, also
+  # when a launcher starts them through systemd: lua/20-env.lua only reaches
+  # apps Hyprland starts itself. Under XWayland they are blurry on scaled
+  # monitors.
+  systemd.user.sessionVariables.NIXOS_OZONE_WL = "1";
+
   # Session services, started with hyprland-session.target
   # (replaces the old exec-once lines).
   programs.waybar.systemd.enable = true;

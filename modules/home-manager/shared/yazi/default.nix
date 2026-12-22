@@ -31,7 +31,6 @@ in
         miller
         office
         ouch
-        recycle-bin
         relative-motions
         smart-enter
         smart-filter
@@ -41,7 +40,12 @@ in
         ;
     }
     // lib.optionalAttrs isLinux {
-      inherit (pkgs.yaziPlugins) drag gvfs wl-clipboard;
+      inherit (pkgs.yaziPlugins)
+        drag
+        gvfs
+        recycle-bin
+        wl-clipboard
+        ;
     };
 
     flavors.tokyo-night = pkgs.fetchFromGitHub {
@@ -74,12 +78,12 @@ in
         poppler-utils # PDF previews
         resvg # SVG previews
         ripgrep
-        trash-cli # recycle-bin
         zoxide
       ]
       ++ lib.optionals isLinux [
         glib # `gio` for the gvfs plugin
         ripdrag # drag plugin
+        trash-cli # recycle-bin plugin
         wl-clipboard
       ];
   };

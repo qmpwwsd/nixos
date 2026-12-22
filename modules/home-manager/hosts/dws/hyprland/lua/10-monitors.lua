@@ -1,8 +1,9 @@
 local v = require("vars")
 
 hl.monitor({ output = v.screen1, mode = "1920x1080@60", position = "0x0", scale = 1 })
--- Dell S2725DSM 27" 1440p: 1440 / 1.25 = 1152 logical px, placed right above eDP-1
-hl.monitor({ output = v.screen2, mode = "2560x1440@143.97", position = "0x-1152", scale = 1.25 })
+-- Dell S2725DSM 27" 1440p at native scale, centred above eDP-1:
+-- x = (1920 - 2560) / 2 = -320, y = -1440
+hl.monitor({ output = v.screen2, mode = "2560x1440@143.97", position = "-320x-1440", scale = 1 })
 -- Any other screen (projector, dock): preferred mode, placed automatically
 hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "auto" })
 

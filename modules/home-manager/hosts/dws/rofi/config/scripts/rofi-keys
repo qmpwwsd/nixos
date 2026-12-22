@@ -21,7 +21,7 @@ rows=$(hyprctl binds -j | jq -r '
 last=""
 while IFS=$'\t' read -r cat keys text; do
   if [[ $cat != "$last" ]]; then
-    printf "<span color='#33ccff' weight='bold'>%s</span>\0nonselectable\x1ftrue\n" "$(esc "${cat^^}")"
+    printf "<span color='%s' weight='bold'>%s</span>\0nonselectable\x1ftrue\n" "$palette_accent" "$(esc "${cat^^}")"
     last=$cat
   fi
   # pad by characters (printf %-Ns pads bytes, which breaks on …)

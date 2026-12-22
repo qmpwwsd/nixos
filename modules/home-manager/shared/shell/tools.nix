@@ -13,10 +13,10 @@ in
     fzf = {
       enable = true;
       defaultCommand = fdBase;
-      fileWidgetCommand = fdBase;
-      fileWidgetOptions = [ "--preview '${preview}'" ];
-      changeDirWidgetCommand = "${fdBase} --type=d";
-      changeDirWidgetOptions = [ "--preview 'eza --tree --color=always {} | head -200'" ];
+      fileWidget.command = fdBase;
+      fileWidget.options = [ "--preview '${preview}'" ];
+      changeDirWidget.command = "${fdBase} --type=d";
+      changeDirWidget.options = [ "--preview 'eza --tree --color=always {} | head -200'" ];
       historyWidget.command = ""; # atuin owns Ctrl+R
       defaultOptions = [
         "--highlight-line"

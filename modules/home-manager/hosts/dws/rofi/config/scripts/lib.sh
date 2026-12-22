@@ -3,6 +3,11 @@
 
 ROFI_THEMES="$HOME/.config/rofi/themes"
 
+# Desktop palette as $palette_<name> (theme/tokyo-night.nix via theme/default.nix)
+# shellcheck source=/dev/null
+. "$HOME/.config/theme/palette.sh" 2>/dev/null || true
+: "${palette_accent:=#33ccff}" "${palette_base:=#1a1b26}" "${palette_blue:=#7aa2f7}"
+
 # menu THEME PROMPT MESSAGE [rofi args...]
 # Reads one entry per line on stdin and prints the chosen row's index
 # (empty on cancel). Entries may use Pango markup.

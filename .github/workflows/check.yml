@@ -18,6 +18,8 @@ jobs:
         run: nix build --print-build-logs .#checks.x86_64-linux.lint
       - name: Evaluate dws
         run: nix eval --raw .#nixosConfigurations.dws.config.system.build.toplevel.drvPath
+      - name: Evaluate qmpwwsd (macOS)
+        run: nix eval --raw .#darwinConfigurations.qmpwwsd.system.drvPath
 
   # Build what cache.nixos.org doesn't have (Caelestia shell and CLI, ~30 min
   # from source) and push it to Cachix, so local rebuilds download it.

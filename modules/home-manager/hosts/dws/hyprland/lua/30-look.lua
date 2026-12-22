@@ -1,11 +1,15 @@
+-- Border colours from the desktop palette (theme/tokyo-night.nix, generated
+-- to ~/.config/hypr/palette.lua as hex without "#").
+local p = require("palette")
+
 hl.config({
   general = {
     gaps_in = 5,
     gaps_out = 5,
     border_size = 2,
     col = {
-      active_border = { colors = { "rgba(33ccffee)", "rgba(00ff99ee)" }, angle = 45 },
-      inactive_border = "rgba(595959aa)",
+      active_border = { colors = { "rgba(" .. p.accent .. "ee)", "rgba(" .. p.accent2 .. "ee)" }, angle = 45 },
+      inactive_border = "rgba(" .. p.inactive .. "aa)",
     },
     resize_on_border = false,
     allow_tearing = false,

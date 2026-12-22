@@ -1,15 +1,18 @@
+# Colours from the desktop palette (theme/tokyo-night.nix).
 { ... }:
 
+let
+  p = import ../theme/tokyo-night.nix;
+  colors = {
+    background = "${p.base}d9"; # 85% opaque
+    foreground = p.text;
+  };
+in
 {
   services = {
     dunst = {
       enable = true; # D-Bus activated; stopped by desktop-shell in Caelestia
       settings = {
-        colors = {
-          background = "#1a1b26d9";
-          foreground = "#c0caf5";
-        };
-
         global = {
           ### Display ###
           follow = "mouse";
@@ -24,7 +27,7 @@
           frame_width = 2;
           corner_radius = 10;
 
-          frame_color = "#33ccff";
+          frame_color = p.accent;
           separator_color = "auto";
           sort = true;
           idle_threshold = 120;
@@ -76,21 +79,18 @@
         };
 
         urgency_low = {
-          background = "colors.background";
-          foreground = "colors.foreground";
+          inherit (colors) background foreground;
           timeout = 10;
         };
 
         urgency_normal = {
-          background = "colors.background";
-          foreground = "colors.foreground";
+          inherit (colors) background foreground;
           timeout = 10;
         };
 
         urgency_critical = {
-          background = "colors.background";
-          foreground = "colors.foreground";
-          frame_color = "#8C3D45";
+          inherit (colors) background foreground;
+          frame_color = p.red;
           timeout = 10;
         };
       };

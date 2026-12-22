@@ -24,6 +24,7 @@ bind(M, "N", dsp.exec_cmd(v.notifications), "Shell: Notifications")
 bind(M .. " + ALT", "N", dsp.exec_cmd(v.notificationsClear), "Shell: Clear notifications")
 bind(MC, "N", dsp.exec_cmd(v.dnd), "Shell: Do not disturb on / off")
 bind(M, "W", dsp.exec_cmd(v.bar), "Shell: Show / hide the bar")
+bind(MC, "W", dsp.exec_cmd("caelestia-accents toggle"), "Shell: Accents from wallpaper / Tokyo Night (Caelestia)")
 
 -- Apps
 bind(M, "SPACE", dsp.exec_cmd(v.menu), "Apps: Launcher (apps, run, windows, calc, emoji)")

@@ -31,12 +31,6 @@ in
     (key [ "C" ] "plugin ouch" "Compress with ouch (pick format)")
     (key [ "<C-d>" ] "plugin diff" "Diff selected with hovered")
 
-    # Trash (freedesktop trash, shared with `gomi`/file pickers)
-    (key [ "R" "b" ] "plugin recycle-bin" "Trash menu")
-    (key [ "R" "o" ] "plugin recycle-bin -- open" "Open trash")
-    (key [ "R" "r" ] "plugin recycle-bin -- restore" "Restore from trash")
-    (key [ "R" "e" ] "plugin recycle-bin -- empty" "Empty trash")
-
     # Root operations
     (key [ "S" "p" ] "plugin sudo -- paste" "sudo paste")
     (key [ "S" "r" ] "plugin sudo -- rename" "sudo rename")
@@ -51,6 +45,11 @@ in
       [
         (key [ "<C-y>" ] "plugin wl-clipboard" "Copy file contents to clipboard")
         (key [ "<C-g>" ] "plugin drag" "Drag and drop selected")
+        # Trash (freedesktop trash, shared with `gomi`/file pickers)
+        (key [ "R" "b" ] "plugin recycle-bin" "Trash menu")
+        (key [ "R" "o" ] "plugin recycle-bin -- open" "Open trash")
+        (key [ "R" "r" ] "plugin recycle-bin -- restore" "Restore from trash")
+        (key [ "R" "e" ] "plugin recycle-bin -- empty" "Empty trash")
         # Devices: USB drives, phones (MTP), SMB/SFTP shares via gvfs
         (key [ "M" "m" ] "plugin gvfs -- select-then-mount --jump" "Mount device and jump to it")
         (key [ "M" "u" ] "plugin gvfs -- select-then-unmount" "Unmount device")

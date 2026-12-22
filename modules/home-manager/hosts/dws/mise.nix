@@ -11,13 +11,11 @@
     enableFishIntegration = true;
     enableZshIntegration = true;
 
-    # ~/.config/mise/config.toml
+    # ~/.config/mise/config.toml: [tools] and [settings]
     globalConfig.tools = {
       node = "24.1.0";
     };
-
-    # ~/.config/mise/settings.toml
-    settings = {
+    globalConfig.settings = {
       idiomatic_version_file_enable_tools = [
         "node"
         "python"

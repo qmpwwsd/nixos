@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  pkgs,
   inputs,
   ...
 }:
@@ -43,6 +44,22 @@ let
   scheme = lib.concatMapStringsSep "\n" recolour (lib.splitString "\n" upstreamScheme);
 
   sans = "Rubik"; # bundled with the Caelestia package, like its icon font
+
+  cli = config.programs.caelestia.cli.package;
+
+  # caelestia-accents [wallpaper|tokyo|toggle|status|restore]: Caelestia's colours
+  # from the current wallpaper (dynamic scheme) or the Tokyo Night scheme
+  # "hyprland" (default). The choice is kept and restored when the shell starts.
+  # Hyprland borders, rofi and waybar always stay Tokyo Night.
+  caelestia-accents = pkgs.writeShellApplication {
+    name = "caelestia-accents";
+    runtimeInputs = [
+      cli
+      pkgs.libnotify
+      pkgs.coreutils
+    ];
+    text = builtins.readFile ./caelestia-accents.sh;
+  };
 in
 {
   imports = [ inputs.caelestia-shell.homeManagerModules.default ];
@@ -106,10 +123,12 @@ in
     };
   };
 
-  # Picked by `caelestia scheme set -n hyprland` (run when the shell starts)
+  # Scheme "hyprland": the Tokyo Night accents (caelestia-accents tokyo)
   xdg.configFile."caelestia/schemes/hyprland/default/dark.txt".text = scheme;
+  # The saved accent choice (caelestia-accents) is applied before it starts
   systemd.user.services.caelestia.Service.ExecStartPre =
-    "-${config.programs.caelestia.cli.package}/bin/caelestia scheme set -n hyprland";
+    "-${caelestia-accents}/bin/caelestia-accents restore";
+  home.packages = [ caelestia-accents ];
 
   # ~/.config/caelestia/config.json, read by caelestia-lib (shell and CLI);
   # the Home Manager module does not generate this file.

@@ -1,4 +1,4 @@
-{ ... }:
+{ lib, ... }:
 
 # Top bar: floating "islands" in the Tokyo Night palette shared with rofi.
 # Clicks open the matching rofi menu, right-click the full settings app,
@@ -6,11 +6,13 @@
 let
   rofi = name: "$HOME/.config/rofi/scripts/rofi-${name}";
   monitoring = "bash $HOME/.config/scripts/monitoring";
+  p = import ../theme/tokyo-night.nix;
 in
 {
   programs.waybar = {
     enable = true; # started by desktop-shell.nix, not at login directly
-    style = ./style.css;
+    # Palette (@define-color) generated from theme/tokyo-night.nix, then the rules
+    style = (import ../theme/formats.nix { inherit lib; }).css + builtins.readFile ./style.css;
     settings.mainBar = {
       layer = "top";
       position = "top";
@@ -109,11 +111,11 @@ in
           weeks-pos = "right";
           on-scroll = 1;
           format = {
-            months = "<span color='#7aa2f7'><b>{}</b></span>";
-            days = "<span color='#c0caf5'>{}</span>";
-            weeks = "<span color='#565f89'>W{}</span>";
-            weekdays = "<span color='#e0af68'><b>{}</b></span>";
-            today = "<span color='#1a1b26' background='#7dcfff'><b>{}</b></span>";
+            months = "<span color='${p.blue}'><b>{}</b></span>";
+            days = "<span color='${p.text}'>{}</span>";
+            weeks = "<span color='${p.muted}'>W{}</span>";
+            weekdays = "<span color='${p.yellow}'><b>{}</b></span>";
+            today = "<span color='${p.base}' background='${p.cyan}'><b>{}</b></span>";
           };
         };
         actions = {

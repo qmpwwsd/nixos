@@ -1,5 +1,9 @@
 { config, ... }:
 
+let
+  p = import ./theme/tokyo-night.nix;
+in
+
 # Flameshot is the default screenshot tool (Print). On Hyprland it captures
 # through grim (the nixpkgs build ships the grim adapter).
 {
@@ -16,10 +20,10 @@
       showDesktopNotification = true;
       copyOnDoubleClick = true;
       copyPathAfterSave = false;
-      # Tokyo Night
-      uiColor = "#7aa2f7";
-      contrastUiColor = "#1a1b26";
-      drawColor = "#f7768e";
+      # Desktop palette (theme/tokyo-night.nix)
+      uiColor = p.blue;
+      contrastUiColor = p.base;
+      drawColor = p.red;
       drawThickness = 3;
     };
   };

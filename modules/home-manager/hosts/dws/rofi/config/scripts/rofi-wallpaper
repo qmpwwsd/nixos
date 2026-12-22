@@ -25,7 +25,23 @@ entries() {
 choice=$(entries | menu wallpaper "󰋹  Wallpaper" "")
 [[ -z $choice ]] && exit 0
 
+file=${files[$choice]}
+
 pgrep -x awww-daemon >/dev/null || { awww-daemon & sleep 0.5; }
-awww img "${files[$choice]}" --transition-type grow --transition-pos 0.5,0.5 \
-  --transition-fps 60 --transition-duration 1 &&
-  notify Wallpaper "Wallpaper changed" "$(basename "${files[$choice]}")" "${files[$choice]}"
+awww img "$file" --transition-type grow --transition-pos 0.5,0.5 \
+  --transition-fps 60 --transition-duration 1 || exit 1
+
+# The lock screen (hyprland/hyprlock.nix) shows the current wallpaper; it cannot
+# read GIFs, so those keep the previous still image.
+if [[ ${file,,} != *.gif ]]; then
+  mkdir -p "$HOME/.cache/wallpaper"
+  ln -sfn "$file" "$HOME/.cache/wallpaper/current"
+fi
+
+# Caelestia remembers the wallpaper; with wallpaper accents on (caelestia-accents)
+# its colours are regenerated from it.
+if command -v caelestia >/dev/null; then
+  caelestia wallpaper set --no-smart "$file" >/dev/null 2>&1 &
+fi
+
+notify Wallpaper "Wallpaper changed" "$(basename "$file")" "$file"

@@ -1,6 +1,7 @@
-# Canonical desktop palette: Tokyo Night (night) with Hyprland's window-border
-# accents. Same values as rofi/config/themes/palette.rasi and waybar/style.css,
-# which still hold their own copies; new consumers (Caelestia) import this.
+# The desktop palette: Tokyo Night (night) with Hyprland's window-border
+# accents. The only place these colours are written: Nix modules import this
+# file, and theme/default.nix generates it for rofi, waybar, the rofi scripts
+# and Hyprland. Change a colour here and rebuild.
 {
   base = "#1a1b26";
   mantle = "#16161e";

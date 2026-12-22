@@ -31,14 +31,7 @@ in
       };
 
       "github-qmpwwsd" = github "github_qmpwwsd"; # main account
-      "github-art1es23" = github "github_personal"; # old account, kept as a push mirror
-
-      "bitbucket.org" = {
-        HostName = "bitbucket.org";
-        User = "git";
-        IdentityFile = "${home}/.ssh/bitbucket_work";
-        IdentitiesOnly = "yes";
-      };
+      "github-art1es23" = github "github_art1es23"; # second account, push mirror
     }
     # Plain github.com uses the main account here. On the Mac the work account
     # owns github.com, and the personal key keeps its old alias.

@@ -26,7 +26,7 @@ if (( choice % 2 == 0 )); then
   # Focused monitor
   args+=(-o "$(hyprctl -j monitors | jq -r '.[] | select(.focused) | .name')")
 else
-  geom=$(slurp -d -b '#1a1b2680' -c '#7aa2f7' -w 2) || exit 0
+  geom=$(slurp -d -b "${palette_base}80" -c "$palette_blue" -w 2) || exit 0
   args+=(-g "$geom")
 fi
 (( choice >= 2 )) && args+=(--audio=@DEFAULT_MONITOR@)

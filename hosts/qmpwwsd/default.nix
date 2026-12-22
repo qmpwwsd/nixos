@@ -9,7 +9,6 @@
     settings = {
       experimental-features = "nix-command flakes";
     };
-    configureBuildUsers = true;
   };
 
   nixpkgs = {
@@ -20,11 +19,11 @@
     hostPlatform = "aarch64-darwin";
   };
 
-  security = {
-    pam = {
-      enableSudoTouchIdAuth = true;
-    };
-  };
+  # Touch ID for sudo
+  security.pam.services.sudo_local.touchIdAuth = true;
+
+  # The user that owns per-user settings (dock, finder, homebrew)
+  system.primaryUser = username;
 
   networking = {
     hostName = "qmpwwsd";

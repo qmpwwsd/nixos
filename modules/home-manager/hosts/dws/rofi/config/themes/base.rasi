@@ -10,7 +10,7 @@ window {
     padding:           2px;
     border-radius:     10px;
     background-color:  transparent;
-    background-image:  linear-gradient(135deg, #33ccff, #00ff99);
+    background-image:  @accent-gradient;
     transparency:      "real";
 }
 
@@ -74,7 +74,7 @@ element-icon {
 }
 element-text {
     vertical-align:  0.5;
-    highlight:       bold #33ccff;
+    highlight:       @accent-highlight;
     text-color:      inherit;
     cursor:          inherit;
 }
@@ -110,7 +110,7 @@ button {
     cursor:            pointer;
 }
 button selected {
-    background-image:  linear-gradient(135deg, #33ccff, #00ff99);
+    background-image:  @accent-gradient;
     text-color:        @mantle;
 }
 

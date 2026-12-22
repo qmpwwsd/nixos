@@ -2,6 +2,7 @@
 
 {
   imports = [
+    ./theme
     ./desktop-shell.nix
     ./caelestia.nix
     ./zen-browser.nix
