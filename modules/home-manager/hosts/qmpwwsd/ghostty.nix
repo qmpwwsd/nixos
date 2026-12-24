@@ -41,7 +41,7 @@
       cursor-style-blink = false;
       mouse-hide-while-typing = true;
       focus-follows-mouse = true;
-      clipboard-read = "allow";
+      clipboard-read = "ask"; # a program must ask before reading the clipboard
       clipboard-write = "allow";
       copy-on-select = true;
       desktop-notifications = true;
