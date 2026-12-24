@@ -116,7 +116,7 @@
                 user = host.username;
                 enableRosetta = true;
                 autoMigrate = true;
-                mutableTaps = false;
+                mutableTaps = true; # nika and sqlmux come from other taps
                 taps = {
                   "homebrew/homebrew-core" = homebrew-core;
                   "homebrew/homebrew-cask" = homebrew-cask;

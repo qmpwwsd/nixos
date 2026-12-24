@@ -1,15 +1,18 @@
-{ pkgs, ... }:
+{ ... }:
 
+# What differs on the Mac from ../../shared.
 {
-  # Config-only apps: ~/.config/<app> -> hosts/qmpwwsd/<app>/config
-  dotfiles.host = [
-    "aerospace"
-    "sketchybar"
+  imports = [
+    ./ghostty.nix
+    ./mise.nix
+    ./shell.nix
   ];
 
-  home.packages = with pkgs; [
-    aerospace
-    jankyborders
-    sketchybar
+  # Config-only apps: ~/.config/<app> -> hosts/qmpwwsd/<app>/config
+  # aerospace and sketchybar are kept here but not used at the moment: to use
+  # them, add them to this list, install them in home.packages and switch on
+  # hosts/qmpwwsd/services.
+  dotfiles.host = [
+    "tmux" # instead of shared/tmux
   ];
 }

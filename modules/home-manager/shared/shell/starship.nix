@@ -1,5 +1,10 @@
 { lib, ... }:
 
+let
+  # Nerd Font icon from its code (JSON escape), followed by a space. Written as
+  # codes because the characters themselves get lost in editors and copies.
+  icon = code: builtins.fromJSON ''"${code} "'';
+in
 # Prompt for fish and zsh: Starship in Tokyo Night (same layout as the old
 # oh-my-posh theme). Line 1: user@host, folder, git, languages; right side:
 # command duration and time. Line 2: ▶, red after a failed command.
@@ -57,7 +62,7 @@
 
       git_branch = {
         format = "[$symbol$branch]($style)";
-        symbol = " ";
+        symbol = icon "\\uf418";
         style = "cyan";
       };
       git_state.style = "yellow";
@@ -76,7 +81,7 @@
 
       nix_shell = {
         format = "[$symbol$name]($style) ";
-        symbol = " ";
+        symbol = icon "\\uf313";
         style = "blue";
       };
       direnv = {
@@ -88,27 +93,27 @@
       };
       nodejs = {
         format = "[$symbol$version]($style) ";
-        symbol = " ";
+        symbol = icon "\\ue718";
         style = "green";
       };
       python = {
         format = "[$symbol$version( \\($virtualenv\\))]($style) ";
-        symbol = " ";
+        symbol = icon "\\ue235";
         style = "yellow";
       };
       rust = {
         format = "[$symbol$version]($style) ";
-        symbol = " ";
+        symbol = icon "\\udb85\\ude17";
         style = "red";
       };
       golang = {
         format = "[$symbol$version]($style) ";
-        symbol = " ";
+        symbol = icon "\\ue627";
         style = "cyan";
       };
       bun = {
         format = "[$symbol$version]($style) ";
-        symbol = " ";
+        symbol = icon "\\ue76f";
         style = "subtle";
       };
 

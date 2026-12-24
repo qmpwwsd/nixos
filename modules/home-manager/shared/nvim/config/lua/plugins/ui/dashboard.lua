@@ -30,14 +30,14 @@ return {
       preset = {
         header = table.concat(header, "\n"),
         keys = {
-          { icon = " ", key = "f", desc = "Find file", action = ":Telescope find_files" },
-          { icon = " ", key = "g", desc = "Find text", action = ":Telescope live_grep" },
-          { icon = " ", key = "r", desc = "Recent files", action = ":Telescope oldfiles" },
-          { icon = " ", key = "s", desc = "Restore session", section = "session" },
-          { icon = " ", key = "n", desc = "New file", action = ":ene | startinsert" },
-          { icon = " ", key = "c", desc = "Config", action = function() require("telescope.builtin").find_files({ cwd = vim.fn.stdpath("config") }) end },
+          { icon = "\u{f002} ", key = "f", desc = "Find file", action = ":Telescope find_files" },
+          { icon = "\u{f022} ", key = "g", desc = "Find text", action = ":Telescope live_grep" },
+          { icon = "\u{f0c5} ", key = "r", desc = "Recent files", action = ":Telescope oldfiles" },
+          { icon = "\u{e348} ", key = "s", desc = "Restore session", section = "session" },
+          { icon = "\u{f15b} ", key = "n", desc = "New file", action = ":ene | startinsert" },
+          { icon = "\u{f423} ", key = "c", desc = "Config", action = function() require("telescope.builtin").find_files({ cwd = vim.fn.stdpath("config") }) end },
           { icon = "󰒲 ", key = "l", desc = "Lazy", action = ":Lazy" },
-          { icon = " ", key = "q", desc = "Quit", action = ":qa" },
+          { icon = "\u{f426} ", key = "q", desc = "Quit", action = ":qa" },
         },
       },
       sections = {

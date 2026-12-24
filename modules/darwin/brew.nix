@@ -1,77 +1,58 @@
 { ... }:
 
+# Desktop apps, plus the tools nixpkgs doesn't have. The same list as
+# packages/Brewfile.desktop in github.com/qmpwwsd/dotfiles (Macs without Nix).
 {
   homebrew = {
     enable = true;
     onActivation = {
-      cleanup = "zap";
-      upgrade = true;
-      autoUpdate = true;
+      cleanup = "none"; # never remove an app that isn't listed here
+      upgrade = false; # applying a setting doesn't also upgrade apps
+      autoUpdate = false;
     };
 
     brews = [
-      "mas"
-      "imagemagick"
+      {
+        name = "qmpwwsd/tap/nika";
+        trusted = true;
+      }
+      {
+        name = "kackerx/tap/sqlmux";
+        trusted = true;
+      }
     ];
 
     casks = [
-      # NOTE: Homerow isn't available as a cask yet
-
       "1password"
-      # "nordpass"
-
-      # Loosely, social platforms
-      "discord"
-      "telegram"
-      "microsoft-teams"
-      "steam"
-
-      # Development
-      "docker"
-      "figma"
-      "utm" # VM on macOS
-      "miro"
-      "godot"
-      "pixelorama"
-      # "ngrock"
-      # "zed"
-      "insomnia" # HTTP requests like Postman
-
-      # Browsers
-      "firefox"
-      "google-chrome"
-
-      # Productivity
-      "obsidian"
-      "notion"
-      "raycast"
-      "deepl"
-
-      # utilities
-      "aldente" # battery management
-      "appcleaner"
-      "cleanmymac"
-      "shottr"
-      "keka"
-      # "cursorcerer"
-      "transmission"
-      "plover"
-
-      # Additional
-      "spotify"
+      "aldente"
       "binance"
-      # "meetingbar" # shows upcoming meetings
-      "eul" # mac monitoring
-      "wireshark" # network sniffer
-      "keycastr" # show keystrokes on screen
-      # "obs"
-
-      # UI
-      "sf-symbols" # patched font for sketchybar
-    ];
-
-    taps = [
-      # default
+      "claude"
+      "dbeaver-community"
+      "deepl"
+      "discord"
+      "docker-desktop"
+      "eul"
+      "figma"
+      "font-fira-code"
+      "font-symbols-only-nerd-font"
+      "ghostty"
+      "google-chrome"
+      "insomnia"
+      "keka"
+      "keycastr"
+      "miro"
+      "mongodb-compass"
+      "ngrok"
+      "notion"
+      "obsidian"
+      "raycast"
+      "redis-insight"
+      "shottr"
+      "spotify"
+      "telegram"
+      "wireshark-app"
+      "zed"
+      "zen"
     ];
   };
 }

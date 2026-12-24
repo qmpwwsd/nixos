@@ -6,7 +6,7 @@
 {
   services = {
     jankyborders = {
-      enable = true;
+      enable = false; # not used at the moment
       package = pkgs.jankyborders;
       width = 8.0;
       style = "round";

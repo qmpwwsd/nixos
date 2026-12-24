@@ -25,10 +25,5 @@
   # The user that owns per-user settings (dock, finder, homebrew)
   system.primaryUser = username;
 
-  networking = {
-    hostName = "qmpwwsd";
-    localHostName = "qmpwwsd";
-  };
-
   users.users.${username}.home = "/Users/${username}";
 }

@@ -24,11 +24,11 @@
         enable-spring-load-actions-on-all-items = true;
         mouse-over-hilite-stack = true;
         persistent-apps = [
-          "${pkgs.kitty}/Applications/kitty.app"
-          "/Applications/Firefox.app"
+          "/Applications/Ghostty.app"
+          "/Applications/Zen.app"
           "/Applications/Google Chrome.app"
           "/Applications/Notion.app"
-          "${pkgs.obsidian}/Applications/Obsidian.app"
+          "/Applications/Obsidian.app"
           "/Applications/Telegram.app"
           "/System/Applications/Mail.app"
         ];
