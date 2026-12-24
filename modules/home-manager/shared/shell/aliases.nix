@@ -43,7 +43,7 @@ in
       c = "clear";
       q = "exit";
       reload = "exec $SHELL"; # restart the login shell (picks up new config)
-      path = "printenv PATH | tr ':' '\\n'";
+      paths = "printenv PATH | tr ':' '\\n'";
       to-fish = "exec fish"; # switch this terminal; the login shell is in users.nix
       to-zsh = "exec zsh";
 
