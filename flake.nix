@@ -33,6 +33,8 @@
     caelestia-shell = {
       url = "github:caelestia-dots/shell";
       inputs.nixpkgs.follows = "nixpkgs";
+      # Its own server no longer has it
+      inputs.quickshell.url = "github:quickshell-mirror/quickshell";
     };
     # Encrypted secrets in the repo (secrets/, keys in .sops.yaml)
     sops-nix = {
