@@ -22,12 +22,16 @@
       macos-option-as-alt = true;
       confirm-close-surface = false;
       window-theme = "auto";
-      window-padding-x = 10;
-      window-padding-y = 10;
+      # Fill the window: no edge above or below, colors run to the border.
+      # 2 pixels taller rows: 49 of them fill a maximized window on this screen.
+      window-padding-x = 4;
+      window-padding-y = 0;
+      window-padding-color = "extend";
+      adjust-cell-height = 2;
       window-inherit-working-directory = true;
       window-inherit-font-size = true;
       window-decoration = true;
-      window-padding-balance = true;
+      window-padding-balance = "equal";
       window-save-state = "always";
       window-vsync = true;
       maximize = true;
