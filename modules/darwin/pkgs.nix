@@ -43,6 +43,7 @@
     yt-dlp
 
     # Git
+    act
     actionlint
     ast-grep
     difftastic
@@ -64,6 +65,7 @@
     tailspin
     tmux
     wireshark-cli
+    zellij # the default; tmux is for nika
 
     # Network
     circumflex
@@ -71,6 +73,7 @@
     curl
     ddgr
     hurl
+    k6
     oha
     openssh
     pop
@@ -82,7 +85,9 @@
     # Containers and infrastructure
     dive
     hcloud
+    kamal
     lazydocker
+    pulumi-bin # with the language plugins
     sofka
     terraform
     trivy

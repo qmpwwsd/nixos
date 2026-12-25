@@ -6,6 +6,7 @@
     ./ghostty.nix
     ./mise.nix
     ./shell.nix
+    ./zellij.nix
   ];
 
   # Config-only apps: ~/.config/<app> -> hosts/qmpwwsd/<app>/config

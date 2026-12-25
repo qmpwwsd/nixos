@@ -12,6 +12,7 @@
     };
 
     brews = [
+      "schemathesis"
       {
         name = "qmpwwsd/tap/nika";
         trusted = true;

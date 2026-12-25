@@ -16,6 +16,7 @@ in
           node = "25.8.1";
           go = "1.26.1";
           pnpm = "10.32.1";
+          "npm:knip" = "6.58.0";
         };
         settings.idiomatic_version_file_enable_tools = [
           "node"
